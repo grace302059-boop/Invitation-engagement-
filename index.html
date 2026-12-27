@@ -11,7 +11,7 @@
     :root {
       --sky-blue: #4a90b8;
       --powder-blue: #dcecf5;
-      --deep-blue: #235370;
+      --deep-blue: #1f4d68;
       --ivory: #fffdf8;
       --warm-cream: #fbf5e9;
       --gold: #c9a24b;
@@ -29,14 +29,41 @@
 
     body {
       font-family: 'Montserrat', sans-serif;
-      background: linear-gradient(160deg, var(--powder-blue) 0%, var(--ivory) 40%, var(--warm-cream) 100%);
+      background: linear-gradient(170deg, #cfe5f2 0%, var(--ivory) 38%, var(--warm-cream) 75%, #dcecf5 100%);
       color: var(--text-dark);
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Floating Gold & Marigold Particles */
+    /* Top Floral Hanging Garland Decoration (Eternal Bloom style) */
+    .floral-garland-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 28px;
+      background: linear-gradient(180deg, rgba(201, 162, 75, 0.25) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 3;
+      display: flex;
+      justify-content: space-around;
+      font-size: 1.2rem;
+      opacity: 0.75;
+    }
+    .garland-drop {
+      animation: sway 4s ease-in-out infinite alternate;
+      transform-origin: top center;
+    }
+    .garland-drop:nth-child(even) {
+      animation-delay: 1.5s;
+    }
+    @keyframes sway {
+      from { transform: rotate(-6deg); }
+      to { transform: rotate(6deg); }
+    }
+
+    /* Floating Gold, Marigold & Petal Particles */
     #particles {
       position: fixed;
       inset: 0;
@@ -52,9 +79,20 @@
     }
     @keyframes floatUp {
       0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.5; }
+      15% { opacity: 0.55; }
       85% { opacity: 0.5; }
       100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Step-by-step Fade Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* Entry Cover Screen */
@@ -62,7 +100,7 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: linear-gradient(145deg, #d2e6f2 0%, #fffdf8 50%, #f7ebd2 100%);
+      background: linear-gradient(145deg, #cde3f0 0%, #fffdf8 50%, #f7ebd2 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -76,57 +114,59 @@
       visibility: hidden;
     }
     .entry-card {
-      background: rgba(255, 253, 248, 0.9);
+      background: rgba(255, 253, 248, 0.94);
       border: 2px solid var(--gold);
-      border-radius: 20px;
-      padding: 40px 30px;
+      border-radius: 24px;
+      padding: 42px 28px;
       max-width: 420px;
       width: 100%;
-      box-shadow: 0 20px 50px rgba(35, 83, 112, 0.14);
+      box-shadow: 0 22px 55px rgba(31, 77, 104, 0.16);
+      position: relative;
     }
-    .entry-cross {
-      font-size: 2rem;
+    .entry-emblem {
+      font-size: 2.1rem;
       color: var(--gold);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      letter-spacing: 6px;
     }
     .entry-title {
       font-family: 'Great Vibes', cursive;
-      font-size: 2.6rem;
+      font-size: 2.8rem;
       color: var(--deep-blue);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       line-height: 1.2;
     }
     .entry-sub {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.2rem;
       color: var(--text-muted);
-      margin-bottom: 24px;
-      letter-spacing: 1px;
+      margin-bottom: 26px;
+      letter-spacing: 2px;
       text-transform: uppercase;
     }
     .open-btn {
       background: linear-gradient(135deg, var(--sky-blue), var(--deep-blue));
       color: #fff;
       border: 1.5px solid var(--gold-light);
-      padding: 14px 34px;
+      padding: 14px 36px;
       border-radius: 50px;
       font-size: 0.95rem;
       font-weight: 500;
       letter-spacing: 1px;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(35, 83, 112, 0.28);
+      box-shadow: 0 10px 26px rgba(31, 77, 104, 0.3);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .open-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(35, 83, 112, 0.35);
+      box-shadow: 0 14px 30px rgba(31, 77, 104, 0.38);
     }
 
     /* Main Content */
     .container {
       max-width: 960px;
       margin: 0 auto;
-      padding: 36px 20px 70px;
+      padding: 48px 20px 76px;
       position: relative;
       z-index: 2;
       text-align: center;
@@ -134,40 +174,48 @@
 
     .audio-toggle {
       position: fixed;
-      top: 16px;
+      top: 18px;
       right: 16px;
       z-index: 50;
       background: var(--ivory);
       border: 1.5px solid var(--gold);
       color: var(--deep-blue);
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      font-size: 1.1rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      font-size: 1.15rem;
     }
 
+    /* Hero / Header Card */
     .header-card {
-      background: rgba(255, 253, 248, 0.92);
-      border: 1.5px solid var(--gold);
-      border-radius: 22px;
-      padding: 36px 24px;
-      margin-bottom: 32px;
-      box-shadow: 0 12px 35px rgba(35, 83, 112, 0.08);
+      background: rgba(255, 253, 248, 0.94);
+      border: 2px solid var(--gold);
+      border-radius: 26px;
+      padding: 40px 24px;
+      margin-bottom: 34px;
+      box-shadow: 0 14px 38px rgba(31, 77, 104, 0.1);
+      position: relative;
     }
     .cross-icon {
       font-size: 2rem;
       color: var(--gold);
       margin-bottom: 8px;
     }
+    .dove-rings {
+      font-size: 1.5rem;
+      margin: 6px 0 14px;
+      color: var(--marigold);
+      letter-spacing: 6px;
+    }
     .verse {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 1.18rem;
+      font-size: 1.2rem;
       color: var(--deep-blue);
       max-width: 560px;
       margin: 0 auto 6px;
@@ -177,55 +225,55 @@
       color: var(--gold);
       font-weight: 600;
       letter-spacing: 1px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
     .intro-line {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       text-transform: uppercase;
-      letter-spacing: 2px;
+      letter-spacing: 2.2px;
       color: var(--text-muted);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .couple-names {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.6rem, 7vw, 4rem);
+      font-size: clamp(2.7rem, 7.5vw, 4.2rem);
       color: var(--deep-blue);
       line-height: 1.25;
       margin-bottom: 6px;
     }
     .amp {
       color: var(--marigold);
-      font-size: clamp(2rem, 5vw, 3rem);
+      font-size: clamp(2.1rem, 5.2vw, 3.2rem);
       margin: 0 6px;
     }
     .event-badge {
       display: inline-block;
       margin-top: 14px;
-      padding: 8px 28px;
+      padding: 9px 30px;
       border-radius: 50px;
       background: linear-gradient(135deg, var(--powder-blue), #edf6fb);
       border: 1.5px solid var(--gold);
       color: var(--deep-blue);
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 2px;
       text-transform: uppercase;
     }
 
     /* Section Headings */
     .section-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2rem;
+      font-size: 2.1rem;
       color: var(--deep-blue);
-      margin: 40px 0 18px;
+      margin: 42px 0 18px;
       position: relative;
       display: inline-block;
     }
     .section-title::after {
       content: '';
       display: block;
-      width: 60%;
+      width: 65%;
       height: 2px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
       margin: 6px auto 0;
@@ -236,22 +284,22 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
     .video-frame {
       width: 260px;
       max-width: 85vw;
       background: var(--ivory);
       border: 2.5px solid var(--gold);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 8px;
-      box-shadow: 0 12px 28px rgba(35, 83, 112, 0.14);
+      box-shadow: 0 12px 30px rgba(31, 77, 104, 0.15);
     }
     #invitation-video {
       width: 100%;
       height: auto;
       max-height: 360px;
-      border-radius: 10px;
+      border-radius: 12px;
       background: #1a2833;
       object-fit: contain;
       object-position: top center;
@@ -268,9 +316,9 @@
     .family-card {
       background: var(--ivory);
       border: 2px solid var(--gold);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 12px 12px 18px;
-      box-shadow: 0 10px 26px rgba(35, 83, 112, 0.1);
+      box-shadow: 0 12px 28px rgba(31, 77, 104, 0.11);
       transition: transform 0.3s ease;
     }
     .family-card:hover {
@@ -279,7 +327,7 @@
     .photo-box {
       width: 100%;
       aspect-ratio: 4 / 5;
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
       background: linear-gradient(135deg, var(--powder-blue), var(--warm-cream));
       border: 1px solid var(--gold-light);
@@ -309,7 +357,7 @@
     }
     .family-label {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 700;
       color: var(--deep-blue);
       margin-top: 12px;
@@ -334,7 +382,7 @@
       border-radius: 14px;
       min-width: 78px;
       padding: 14px 10px;
-      box-shadow: 0 6px 18px rgba(35, 83, 112, 0.08);
+      box-shadow: 0 6px 18px rgba(31, 77, 104, 0.09);
     }
     .time-val {
       font-family: 'Cormorant Garamond', serif;
@@ -354,16 +402,16 @@
 
     /* Venue Card */
     .venue-card {
-      background: rgba(255, 253, 248, 0.94);
-      border: 1.5px solid var(--gold);
-      border-radius: 20px;
-      padding: 32px 24px;
+      background: rgba(255, 253, 248, 0.95);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 34px 24px;
       margin-top: 12px;
-      box-shadow: 0 12px 30px rgba(35, 83, 112, 0.09);
+      box-shadow: 0 12px 32px rgba(31, 77, 104, 0.1);
     }
     .venue-date {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       font-weight: 700;
       color: var(--deep-blue);
       margin-bottom: 6px;
@@ -371,7 +419,7 @@
     .venue-place {
       font-size: 1.05rem;
       color: var(--text-dark);
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
     .btn-row {
       display: flex;
@@ -415,17 +463,27 @@
       margin-top: 44px;
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       color: var(--deep-blue);
     }
   </style>
 </head>
 <body>
 
-  <!-- Background Song (Place your MP3 file in the same folder) -->
+  <!-- Background Song -->
   <audio id="bg-music" loop preload="auto">
     <source src="Wedding Bells.mp3" type="audio/mpeg" />
   </audio>
+
+  <!-- Hanging Floral Border -->
+  <div class="floral-garland-top" aria-hidden="true">
+    <span class="garland-drop">🌼</span>
+    <span class="garland-drop">🌸</span>
+    <span class="garland-drop">✨</span>
+    <span class="garland-drop">🌼</span>
+    <span class="garland-drop">🌸</span>
+    <span class="garland-drop">✨</span>
+  </div>
 
   <!-- Floating Particles -->
   <div id="particles"></div>
@@ -436,9 +494,9 @@
   <!-- Entry Cover Screen -->
   <div id="entry-screen">
     <div class="entry-card">
-      <div class="entry-cross">✝</div>
+      <div class="entry-emblem">🕊️ 💍 🕊️</div>
       <div class="entry-title">Naveen &amp; Preethi</div>
-      <div class="entry-sub">Engagement Invitation</div>
+      <div class="entry-sub">Engagement Ceremony</div>
       <button class="open-btn" id="open-btn">Tap to Open Invitation</button>
     </div>
   </div>
@@ -446,20 +504,21 @@
   <!-- Main Page -->
   <main class="container">
     <!-- Header -->
-    <section class="header-card">
+    <section class="header-card reveal">
       <div class="cross-icon">✝</div>
       <p class="verse">“The Lord has done great things for us, and we are filled with joy.”</p>
       <p class="verse-ref">Psalm 126:3</p>
+      <div class="dove-rings" aria-hidden="true">🕊️ 💍 🕊️</div>
       <p class="intro-line">Together with our Families</p>
       <h1 class="couple-names">
         Naveen Johnson <span class="amp">&amp;</span> Preethi Vinitha
       </h1>
       <p class="intro-line" style="margin-top: 10px;">Joyfully invite you to celebrate their</p>
-      <div class="event-badge">Engagement</div>
+      <div class="event-badge">Engagement Ceremony</div>
     </section>
 
     <!-- Video Section -->
-    <section class="video-section">
+    <section class="video-section reveal">
       <h2 class="section-title">Video Invitation</h2>
       <div class="video-frame">
         <video id="invitation-video" controls playsinline preload="metadata">
@@ -470,7 +529,7 @@
     </section>
 
     <!-- Family Portraits -->
-    <section>
+    <section class="reveal">
       <h2 class="section-title">With Love, Our Families</h2>
       <div class="family-grid">
         <!-- Father & Mother -->
@@ -479,7 +538,7 @@
             <img src="56711.png" alt="Father and Mother" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
             <div class="photo-fallback" style="display:none;">
               <strong>56711.png</strong>
-              Place this image file in the same folder as <code>index.html</code>
+              Check file in the same folder as <code>index.html</code>
             </div>
           </div>
           <div class="family-label">Father &amp; Mother</div>
@@ -492,7 +551,7 @@
             <img src="55829.jpg" alt="Daughter and Husband" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
             <div class="photo-fallback" style="display:none;">
               <strong>55829.jpg</strong>
-              Place this image file in the same folder as <code>index.html</code>
+              Check file in the same folder as <code>index.html</code>
             </div>
           </div>
           <div class="family-label">Daughter &amp; Husband</div>
@@ -505,7 +564,7 @@
             <img src="52190.jpg" alt="Naveen Johnson and Preethi Vinitha" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
             <div class="photo-fallback" style="display:none;">
               <strong>52190.jpg</strong>
-              Place this image file in the same folder as <code>index.html</code>
+              Check file in the same folder as <code>index.html</code>
             </div>
           </div>
           <div class="family-label">Naveen &amp; Preethi</div>
@@ -515,7 +574,7 @@
     </section>
 
     <!-- Countdown -->
-    <section>
+    <section class="reveal">
       <h2 class="section-title">Counting Down to the Day</h2>
       <div class="countdown-box" id="countdown">
         <div class="time-unit"><div class="time-val" id="days">00</div><div class="time-lbl">Days</div></div>
@@ -526,7 +585,7 @@
     </section>
 
     <!-- Venue & Actions -->
-    <section>
+    <section class="reveal">
       <h2 class="section-title">When &amp; Where</h2>
       <div class="venue-card">
         <div class="venue-date">Saturday, 06 February 2027</div>
@@ -538,14 +597,14 @@
           <button class="action-btn btn-gold" id="calendar-btn">
             📅 Save to Calendar
           </button>
-          <a class="action-btn btn-outline" href="https://wa.me/?text=We%20are%20delighted%20to%20join%20the%20Engagement%20of%20Naveen%20Johnson%20%26%20Preethi%20Vinitha%20on%2006%20February%202027%20at%20Thiruvizha%20Hall%2C%20Ambattur%20OT!" target="_blank" rel="noopener">
+          <a class="action-btn btn-outline" href="https://wa.me/919893098690?text=We%20are%20delighted%20to%20join%20the%20Engagement%20of%20Naveen%20Johnson%20%26%20Preethi%20Vinitha%20on%2006%20February%202027%20at%20Thiruvizha%20Hall%2C%20Ambattur%20OT!" target="_blank" rel="noopener">
             💬 RSVP on WhatsApp
           </a>
         </div>
       </div>
     </section>
 
-    <footer>
+    <footer class="reveal">
       Your presence will make our special moment even more beautiful.
     </footer>
   </main>
@@ -567,7 +626,7 @@
       particlesEl.appendChild(p);
     }
 
-    // Background Song Control (MP3)
+    // Background Song Control
     const bgMusic = document.getElementById('bg-music');
     const toggleBtn = document.getElementById('audio-toggle');
     let isPlaying = false;
@@ -593,10 +652,25 @@
       else startMusic();
     });
 
-    // Entry Screen
+    // Entry Screen + Reveal on Open
+    const revealEls = document.querySelectorAll('.reveal');
+    function showReveals() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach((el) => observer.observe(el));
+    }
+
     document.getElementById('open-btn').addEventListener('click', () => {
       document.getElementById('entry-screen').classList.add('hidden');
       startMusic();
+      showReveals();
+      // Immediately reveal header card
+      revealEls[0].classList.add('visible');
     });
 
     // Pause song when video plays
