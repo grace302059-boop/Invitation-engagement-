@@ -3,383 +3,326 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Engagement Invitation | Naveen Johnson & Preethi Vinitha</title>
+  <meta name="theme-color" content="#1f4d68" />
+  <meta name="description" content="Engagement invitation of Naveen Johnson and Preethi Vinitha." />
+  <title>Naveen &amp; Preethi | Engagement Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --sky-blue: #4a90b8;
-      --powder-blue: #dcecf5;
-      --deep-blue: #1f4d68;
-      --ivory: #fffdf8;
-      --warm-cream: #fbf5e9;
-      --gold: #c9a24b;
-      --gold-light: #e7cf8a;
-      --marigold: #e89b2d;
-      --text-dark: #2c3e4c;
-      --text-muted: #5b6d7a;
+      --blue:#1f4d68; --blue2:#4a90b8; --powder:#dcecf5;
+      --ivory:#fffdf8; --cream:#fbf5e9; --gold:#c9a24b;
+      --gold2:#e7cf8a; --ink:#263d4c; --muted:#687985;
+      --glass:rgba(255,253,248,.92); --shadow:0 18px 55px rgba(31,77,104,.13);
     }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:22px}
+    body{font-family:Montserrat,sans-serif;color:var(--ink);background:linear-gradient(160deg,#d8eaf4 0%,#fffdf8 42%,#fbf5e9 78%,#dcecf5 100%);min-height:100vh;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;background-image:radial-gradient(#c9a24b 1px,transparent 1px);background-size:27px 27px}
+    button,a{font:inherit}
+    button{cursor:pointer}
+    .garland{position:fixed;top:0;left:0;right:0;height:34px;z-index:8;display:flex;justify-content:space-around;pointer-events:none;background:linear-gradient(#c9a24b35,transparent);font-size:19px}
+    .garland span{animation:sway 4s ease-in-out infinite alternate;transform-origin:top}
+    .garland span:nth-child(even){animation-delay:-1.7s}
+    @keyframes sway{to{transform:rotate(9deg)}}
+    #particles{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+    .particle{position:absolute;border-radius:50%;opacity:0;animation:floatUp linear infinite}
+    @keyframes floatUp{15%,85%{opacity:.5}0%{transform:translateY(105vh)}100%{transform:translateY(-10vh) rotate(360deg);opacity:0}}
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    .entry{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:22px;text-align:center;background:radial-gradient(circle at 50% 30%,#fff 0%,#e5f1f7 48%,#f7ebd2 100%);transition:opacity .7s,visibility .7s}
+    .entry.hidden{opacity:0;visibility:hidden}
+    .entry-card{width:min(440px,100%);padding:42px 26px;border:1px solid var(--gold);outline:1px solid #c9a24b55;outline-offset:7px;border-radius:28px;background:#fffdf8f2;box-shadow:var(--shadow);animation:rise .9s both}
+    @keyframes rise{from{opacity:0;transform:translateY(25px) scale(.97)}to{opacity:1;transform:none}}
+    .entry-symbol{font-size:2.1rem;letter-spacing:8px;color:var(--gold);margin-bottom:12px}
+    .script{font-family:"Great Vibes",cursive;color:var(--blue);font-weight:400}
+    .entry-title{font-size:3.25rem;line-height:1.1}
+    .entry-sub{font-family:"Cormorant Garamond",serif;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin:10px 0 26px}
 
-    body {
-      font-family: 'Montserrat', sans-serif;
-      background: linear-gradient(170deg, #cfe5f2 0%, var(--ivory) 38%, var(--warm-cream) 75%, #dcecf5 100%);
-      color: var(--text-dark);
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-    }
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:50px;padding:13px 22px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px #1f4d6830}
+    .btn-blue{color:white;background:linear-gradient(135deg,var(--blue2),var(--blue));border:1px solid var(--gold2)}
+    .btn-gold{color:white;background:linear-gradient(135deg,var(--gold),#e89b2d)}
+    .btn-outline{color:var(--blue);background:#fffdf8;border:1px solid var(--blue2)}
 
-    .floral-garland-top {
-      position: fixed; top: 0; left: 0; right: 0; height: 28px;
-      background: linear-gradient(180deg, rgba(201, 162, 75, 0.25) 0%, transparent 100%);
-      pointer-events: none; z-index: 3;
-      display: flex; justify-content: space-around; font-size: 1.2rem; opacity: 0.75;
-    }
-    .garland-drop { animation: sway 4s ease-in-out infinite alternate; transform-origin: top center; }
-    .garland-drop:nth-child(even) { animation-delay: 1.5s; }
-    @keyframes sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+    main{position:relative;z-index:2;width:min(980px,100%);margin:auto;padding:58px 18px 90px;text-align:center}
+    .panel{background:var(--glass);backdrop-filter:blur(9px);border:1px solid #c9a24b;outline:1px solid #c9a24b25;outline-offset:5px;border-radius:28px;box-shadow:var(--shadow)}
+    .hero{padding:42px 22px 38px;position:relative;overflow:hidden}
+    .hero:before,.hero:after{content:"✿";position:absolute;color:#c9a24b55;font-size:5rem}
+    .hero:before{left:14px;top:8px}.hero:after{right:14px;bottom:2px}
+    .cross{font-size:2rem;color:var(--gold);margin-bottom:8px}
+    .verse{font:italic 1.35rem "Cormorant Garamond",serif;color:var(--blue);max-width:620px;margin:0 auto 5px}
+    .verse-ref{color:var(--gold);font-size:.8rem;font-weight:700;letter-spacing:1px;margin-bottom:20px}
+    .doves{font-size:1.5rem;letter-spacing:8px;margin:12px 0}
+    .eyebrow{text-transform:uppercase;letter-spacing:2.5px;font-size:.72rem;color:var(--muted);font-weight:600}
+    .names{font-size:clamp(3rem,8vw,5rem);line-height:1.12;margin:12px 0}
+    .amp{color:#e89b2d;margin:0 7px}
+    .hero-note{margin-top:12px}
+    .event-pill{margin-top:18px;padding:12px 28px;border-radius:50px;background:linear-gradient(135deg,#eaf5fa,#dcecf5);border:1px solid var(--gold);color:var(--blue);font:700 1.25rem "Cormorant Garamond",serif;letter-spacing:2px;text-transform:uppercase}
 
-    #particles { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
-    .particle { position: absolute; border-radius: 50%; opacity: 0.45; animation: floatUp linear infinite; }
-    @keyframes floatUp {
-      0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.55; }
-      85% { opacity: 0.5; }
-      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
-    }
+    /* Separate Page Views */
+    .page-view{display:none;animation:pageIn .45s ease both}
+    .page-view.active{display:block}
+    @keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
-    #entry-screen {
-      position: fixed; inset: 0; z-index: 100;
-      background: linear-gradient(145deg, #cde3f0 0%, #fffdf8 50%, #f7ebd2 100%);
-      display: flex; align-items: center; justify-content: center; text-align: center;
-      padding: 24px; transition: opacity 0.6s ease, visibility 0.6s ease;
-    }
-    #entry-screen.hidden { opacity: 0; visibility: hidden; }
-    .entry-card {
-      background: rgba(255, 253, 248, 0.96);
-      border: 2px solid var(--gold); border-radius: 24px;
-      padding: 40px 26px; max-width: 420px; width: 100%;
-      box-shadow: 0 22px 55px rgba(31, 77, 104, 0.16);
-    }
-    .entry-emblem { font-size: 2rem; color: var(--gold); margin-bottom: 10px; letter-spacing: 6px; }
-    .entry-title { font-family: 'Great Vibes', cursive; font-size: 2.8rem; color: var(--deep-blue); line-height: 1.2; }
-    .entry-sub { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--text-muted); margin: 6px 0 24px; letter-spacing: 2px; text-transform: uppercase; }
-    .open-btn {
-      background: linear-gradient(135deg, var(--sky-blue), var(--deep-blue));
-      color: #fff; border: 1.5px solid var(--gold-light); padding: 14px 36px;
-      border-radius: 50px; font-size: 0.95rem; font-weight: 500; cursor: pointer;
-    }
+    .video-page{padding:34px 20px 30px}
+    .page-top-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+    .section-title{font:600 clamp(2rem,5vw,2.6rem) "Cormorant Garamond",serif;color:var(--blue);display:inline-block;margin-bottom:22px}
+    .section-title:after{content:"";display:block;width:65%;height:2px;margin:7px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+    .video-layout{display:flex;justify-content:center}
+    .video-frame{width:min(360px,92vw);padding:10px;background:#fff;border:1px solid var(--gold);border-radius:22px;box-shadow:var(--shadow)}
+    video{display:block;width:100%;max-height:540px;border-radius:14px;background:#14232d;object-fit:contain}
+    .video-nav{margin-top:20px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 
-    .container { max-width: 960px; margin: 0 auto; padding: 44px 18px 100px; position: relative; z-index: 2; text-align: center; }
+    .section{margin-top:54px;scroll-margin-top:25px}
+    .blessings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .blessing{padding:25px 18px;border:1px solid var(--gold);border-radius:20px;background:#fffdf8ef;box-shadow:0 10px 28px #1f4d6810}
+    .blessing-icon{font-size:1.8rem;margin-bottom:7px}
+    .role{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:#d28b25;font-weight:700}
+    .blessing h3{font:700 1.55rem "Cormorant Garamond",serif;color:var(--blue);margin:6px 0}
+    .blessing p{font:italic 1.12rem/1.5 "Cormorant Garamond",serif}
 
-    .audio-toggle {
-      position: fixed; bottom: 22px; right: 18px; z-index: 60;
-      background: var(--ivory); border: 2px solid var(--gold); color: var(--deep-blue);
-      width: 52px; height: 52px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; box-shadow: 0 6px 18px rgba(31, 77, 104, 0.25); font-size: 1.35rem;
-    }
+    .countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    .time{min-width:86px;padding:16px 12px;border:1px solid var(--gold);border-radius:16px;background:#fffdf8;box-shadow:0 8px 22px #1f4d6810}
+    .time strong{display:block;font:700 2.2rem "Cormorant Garamond",serif;color:var(--blue);line-height:1}
+    .time span{display:block;margin-top:6px;color:#d28b25;font-size:.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
 
-    .header-card {
-      background: rgba(255, 253, 248, 0.96); border: 2px solid var(--gold);
-      border-radius: 26px; padding: 38px 20px; margin-bottom: 30px;
-      box-shadow: 0 14px 38px rgba(31, 77, 104, 0.1);
-    }
-    .cross-icon { font-size: 2rem; color: var(--gold); margin-bottom: 6px; }
-    .dove-rings { font-size: 1.45rem; margin: 6px 0 12px; color: var(--marigold); letter-spacing: 6px; }
-    .verse { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.18rem; color: var(--deep-blue); max-width: 560px; margin: 0 auto 6px; }
-    .verse-ref { font-size: 0.85rem; color: var(--gold); font-weight: 600; margin-bottom: 16px; }
-    .intro-line { font-size: 0.84rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 8px; }
-    .couple-names { font-family: 'Great Vibes', cursive; font-size: clamp(2.5rem, 7.5vw, 4.1rem); color: var(--deep-blue); line-height: 1.25; }
-    .amp { color: var(--marigold); margin: 0 6px; }
+    .venue{padding:30px 20px}
+    .venue-date{font:700 1.8rem "Cormorant Garamond",serif;color:var(--blue)}
+    .venue-place{margin:8px 0 22px}
+    .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+    footer{margin-top:48px;color:var(--blue);font:italic 1.4rem "Cormorant Garamond",serif}
+    .audio-toggle{position:fixed;right:18px;bottom:18px;z-index:60;width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);background:#fffdf8;color:var(--blue);font-size:1.3rem;box-shadow:0 8px 25px #1f4d6840}
 
-    .event-badge-btn {
-      display: inline-block; margin-top: 14px; padding: 12px 32px; border-radius: 50px;
-      background: linear-gradient(135deg, var(--powder-blue), #edf6fb);
-      border: 2px solid var(--gold); color: var(--deep-blue);
-      font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 700;
-      letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
-    }
-
-    .section-title { font-family: 'Cormorant Garamond', serif; font-size: 2.05rem; color: var(--deep-blue); margin: 38px 0 16px; display: inline-block; }
-    .section-title::after { content: ''; display: block; width: 65%; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 6px auto 0; }
-
-    .video-section { display: flex; flex-direction: column; align-items: center; margin-bottom: 24px; scroll-margin-top: 32px; }
-    .video-frame { width: 270px; max-width: 88vw; background: var(--ivory); border: 2.5px solid var(--gold); border-radius: 18px; padding: 8px; }
-    #invitation-video { width: 100%; max-height: 360px; border-radius: 12px; background: #1a2833; object-fit: contain; object-position: top center; display: block; }
-
-    /* Blessings & Family Notes (replaces photo gallery) */
-    #blessings-section, #countdown-section, #venue-section { scroll-margin-top: 28px; }
-    .blessings-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-      gap: 20px;
-    }
-    .blessing-card {
-      background: rgba(255, 253, 248, 0.96);
-      border: 2px solid var(--gold);
-      border-radius: 20px;
-      padding: 26px 20px;
-      box-shadow: 0 12px 28px rgba(31, 77, 104, 0.1);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .blessing-icon { font-size: 1.8rem; }
-    .blessing-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--deep-blue);
-    }
-    .blessing-role {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--marigold);
-      font-weight: 600;
-    }
-    .blessing-quote {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.15rem;
-      color: var(--text-dark);
-      line-height: 1.5;
-    }
-
-    .countdown-box { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .time-unit { background: var(--ivory); border: 1.5px solid var(--gold); border-radius: 14px; min-width: 76px; padding: 14px 10px; }
-    .time-val { font-family: 'Cormorant Garamond', serif; font-size: 1.95rem; font-weight: 700; color: var(--deep-blue); line-height: 1; }
-    .time-lbl { font-size: 0.7rem; text-transform: uppercase; color: var(--marigold); font-weight: 600; margin-top: 4px; }
-
-    .venue-card { background: var(--ivory); border: 2px solid var(--gold); border-radius: 22px; padding: 30px 20px; }
-    .venue-date { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; font-weight: 700; color: var(--deep-blue); }
-    .venue-place { font-size: 1.05rem; margin: 6px 0 20px; }
-    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    .action-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 50px; font-size: 0.88rem; text-decoration: none; cursor: pointer; }
-    .btn-primary { background: var(--deep-blue); color: #fff; border: 1px solid var(--gold-light); }
-    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--marigold)); color: #fff; border: none; }
-    .btn-outline { background: var(--ivory); color: var(--deep-blue); border: 1.5px solid var(--sky-blue); }
-
-    footer { margin-top: 42px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.25rem; color: var(--deep-blue); }
+    @media(max-width:700px){main{padding:48px 14px 80px}.hero{padding:35px 16px}.blessings{grid-template-columns:1fr}.section{margin-top:44px}.blessing{padding:22px 18px}.venue-date{font-size:1.55rem}}
+    @media(max-width:390px){.time{min-width:72px}.entry-title{font-size:2.8rem}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
+  <div class="garland" aria-hidden="true"><span>🌼</span><span>🌸</span><span>✨</span><span>🌼</span><span>🌸</span><span>✨</span><span>🌼</span></div>
+  <div id="particles" aria-hidden="true"></div>
 
   <audio id="bg-music" loop preload="auto"></audio>
+  <button class="audio-toggle" id="audio-toggle" type="button" title="Toggle background music" aria-label="Toggle background music">🔇</button>
 
-  <div class="floral-garland-top" aria-hidden="true">
-    <span class="garland-drop">🌼</span><span class="garland-drop">🌸</span><span class="garland-drop">✨</span>
-    <span class="garland-drop">🌼</span><span class="garland-drop">🌸</span><span class="garland-drop">✨</span>
-  </div>
-  <div id="particles"></div>
-
-  <button class="audio-toggle" id="audio-toggle" title="Toggle Music" aria-label="Toggle Music">🔇</button>
-
-  <div id="entry-screen">
+  <div class="entry" id="entry-screen">
     <div class="entry-card">
-      <div class="entry-emblem">🕊️ 💍 🕊️</div>
-      <div class="entry-title">Naveen &amp; Preethi</div>
+      <div class="entry-symbol">🕊️ 💍 🕊️</div>
+      <div class="script entry-title">Naveen &amp; Preethi</div>
       <div class="entry-sub">Engagement Ceremony</div>
-      <button class="open-btn" id="open-btn">Tap to Open Invitation</button>
+      <button class="btn btn-blue" id="open-btn" type="button">✨ Open Invitation</button>
     </div>
   </div>
 
-  <main class="container">
-    <section class="header-card">
-      <div class="cross-icon">✝</div>
-      <p class="verse">“The Lord has done great things for us, and we are filled with joy.”</p>
-      <p class="verse-ref">Psalm 126:3</p>
-      <div class="dove-rings" aria-hidden="true">🕊️ 💍 🕊️</div>
-      <p class="intro-line">Together with our Families</p>
-      <h1 class="couple-names">Naveen Johnson <span class="amp">&amp;</span> Preethi Vinitha</h1>
-      <p class="intro-line" style="margin-top: 10px;">Joyfully invite you to celebrate their</p>
-      <button type="button" class="event-badge-btn" id="engagement-btn">Engagement Ceremony</button>
-    </section>
+  <main>
+    <!-- PAGE 1: Invitation Home -->
+    <div class="page-view active" id="page-home">
+      <header class="panel hero">
+        <div class="cross">✝</div>
+        <p class="verse">“The Lord has done great things for us, and we are filled with joy.”</p>
+        <p class="verse-ref">PSALM 126:3</p>
+        <div class="doves" aria-hidden="true">🕊️ 💍 🕊️</div>
+        <p class="eyebrow">Together with our families</p>
+        <h1 class="script names">Naveen Johnson <span class="amp">&amp;</span><br>Preethi Vinitha</h1>
+        <p class="eyebrow hero-note">Joyfully invite you to celebrate their</p>
+        <button class="event-pill" id="engagement-btn" type="button">Engagement Ceremony</button>
+      </header>
 
-    <section class="video-section" id="video-section">
-      <h2 class="section-title">Video Invitation</h2>
-      <div class="video-frame">
-        <video id="invitation-video" controls playsinline preload="metadata"></video>
-      </div>
-    </section>
-
-    <!-- Blessings & Family Notes -->
-    <section id="blessings-section">
-      <h2 class="section-title">Blessings &amp; Family Notes</h2>
-      <div class="blessings-grid">
-        <article class="blessing-card">
-          <div class="blessing-icon">🙏</div>
-          <div class="blessing-role">Parents</div>
-          <div class="blessing-title">Father &amp; Mother</div>
-          <p class="blessing-quote">“May God’s grace guide your home with wisdom, peace, and lifelong devotion.”</p>
-        </article>
-
-        <article class="blessing-card">
-          <div class="blessing-icon">💐</div>
-          <div class="blessing-role">Family</div>
-          <div class="blessing-title">Brother &amp; Sister</div>
-          <p class="blessing-quote">“Wishing you endless laughter, shared dreams, and joyful milestones ahead.”</p>
-        </article>
-
-        <article class="blessing-card">
-          <div class="blessing-icon">💍</div>
-          <div class="blessing-role">Bride &amp; Groom</div>
-          <div class="blessing-title">Naveen &amp; Preethi</div>
-          <p class="blessing-quote">“Grateful for every prayer and presence as we begin this new chapter together.”</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="countdown-section">
-      <h2 class="section-title">Counting Down to the Day</h2>
-      <div class="countdown-box">
-        <div class="time-unit"><div class="time-val" id="days">00</div><div class="time-lbl">Days</div></div>
-        <div class="time-unit"><div class="time-val" id="hours">00</div><div class="time-lbl">Hours</div></div>
-        <div class="time-unit"><div class="time-val" id="minutes">00</div><div class="time-lbl">Mins</div></div>
-        <div class="time-unit"><div class="time-val" id="seconds">00</div><div class="time-lbl">Secs</div></div>
-      </div>
-    </section>
-
-    <section id="venue-section">
-      <h2 class="section-title">When &amp; Where</h2>
-      <div class="venue-card">
-        <div class="venue-date">Saturday, 06 February 2027</div>
-        <div class="venue-place">Thiruvizha Hall, Ambattur OT</div>
-        <div class="btn-row">
-          <a class="action-btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Thiruvizha+Hall+Ambattur+OT" target="_blank" rel="noopener">📍 Open in Google Maps</a>
-          <button class="action-btn btn-gold" id="calendar-btn">📅 Save to Calendar</button>
-          <a class="action-btn btn-outline" href="https://wa.me/919893098690?text=We%20are%20delighted%20to%20join%20the%20Engagement%20of%20Naveen%20Johnson%20%26%20Preethi%20Vinitha%20on%2006%20February%202027%20at%20Thiruvizha%20Hall%2C%20Ambattur%20OT!" target="_blank" rel="noopener">💬 RSVP on WhatsApp</a>
+      <section class="section" id="blessings-section">
+        <h2 class="section-title">Blessings &amp; Family Notes</h2>
+        <div class="blessings">
+          <article class="blessing"><div class="blessing-icon">🙏</div><div class="role">Parents</div><h3>Father &amp; Mother</h3><p>“May God’s grace guide your home with wisdom, peace, and lifelong devotion.”</p></article>
+          <article class="blessing"><div class="blessing-icon">💐</div><div class="role">Family</div><h3>Brother &amp; Sister</h3><p>“Wishing you endless laughter, shared dreams, and joyful milestones ahead.”</p></article>
+          <article class="blessing"><div class="blessing-icon">💍</div><div class="role">Bride &amp; Groom</div><h3>Naveen &amp; Preethi</h3><p>“Grateful for every prayer and presence as we begin this new chapter together.”</p></article>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <footer>Your presence will make our special moment even more beautiful.</footer>
+      <section class="section" id="countdown-section">
+        <h2 class="section-title">Counting Down to the Day</h2>
+        <div class="countdown" aria-label="Countdown to engagement">
+          <div class="time"><strong id="days">00</strong><span>Days</span></div>
+          <div class="time"><strong id="hours">00</strong><span>Hours</span></div>
+          <div class="time"><strong id="minutes">00</strong><span>Minutes</span></div>
+          <div class="time"><strong id="seconds">00</strong><span>Seconds</span></div>
+        </div>
+      </section>
+
+      <section class="section" id="venue-section">
+        <h2 class="section-title">When &amp; Where</h2>
+        <div class="panel venue">
+          <div class="venue-date">Saturday, 06 February 2027</div>
+          <div class="venue-place">Thiruvizha Hall, Ambattur OT</div>
+          <div class="actions">
+            <a class="btn btn-blue" href="https://www.google.com/maps/search/?api=1&amp;query=Thiruvizha+Hall+Ambattur+OT" target="_blank" rel="noopener">📍 Google Maps</a>
+            <button class="btn btn-gold" id="calendar-btn" type="button">📅 Save to Calendar</button>
+            <a class="btn btn-outline" href="https://wa.me/919893098690?text=We%20are%20delighted%20to%20join%20the%20Engagement%20of%20Naveen%20Johnson%20%26%20Preethi%20Vinitha%20on%2006%20February%202027%20at%20Thiruvizha%20Hall%2C%20Ambattur%20OT!" target="_blank" rel="noopener">💬 RSVP on WhatsApp</a>
+          </div>
+        </div>
+      </section>
+      <footer>Your presence will make our special moment even more beautiful. ♡</footer>
+    </div>
+
+    <!-- PAGE 2: Video Invitation (shown only after clicking Engagement Ceremony) -->
+    <div class="page-view" id="page-video">
+      <section class="panel video-page">
+        <div class="page-top-bar">
+          <button class="btn btn-outline" id="back-from-video" type="button">← Back</button>
+          <span class="eyebrow">Engagement Ceremony Film</span>
+        </div>
+        <h2 class="section-title">A Special Invitation</h2>
+        <div class="video-layout">
+          <div class="video-frame">
+            <video id="invitation-video" controls playsinline preload="metadata"></video>
+          </div>
+        </div>
+        <div class="video-nav">
+          <button class="btn btn-gold" id="next-from-video" type="button">Next → Blessings &amp; Venue</button>
+        </div>
+      </section>
+    </div>
   </main>
 
   <script>
-    const particlesEl = document.getElementById('particles');
-    const colors = ['#c9a24b', '#e89b2d', '#4a90b8', '#e7cf8a'];
-    for (let i = 0; i < 22; i++) {
-      const p = document.createElement('div');
-      p.className = 'particle';
-      const s = Math.random() * 8 + 4;
-      p.style.width = s + 'px'; p.style.height = s + 'px';
-      p.style.left = Math.random() * 100 + 'vw';
-      p.style.background = colors[i % colors.length];
-      p.style.animationDuration = (Math.random() * 10 + 12) + 's';
-      p.style.animationDelay = (Math.random() * 10) + 's';
-      particlesEl.appendChild(p);
-    }
-
-    const v = 'v=20261227-auto-next';
+    const version = 'v=20261227-video-page';
     const bgMusic = document.getElementById('bg-music');
-    const vid = document.getElementById('invitation-video');
-    const toggleBtn = document.getElementById('audio-toggle');
+    const video = document.getElementById('invitation-video');
+    const audioButton = document.getElementById('audio-toggle');
+    const pageHome = document.getElementById('page-home');
+    const pageVideo = document.getElementById('page-video');
 
-    bgMusic.src = `./engagement.mp3?${v}`;
-    vid.src = `./engagement-video.mp4?${v}`;
+    bgMusic.src = `./engagement.mp3?${version}`;
+    video.src = `./engagement-video.mp4?${version}`;
+
+    const particles = document.getElementById('particles');
+    const particleColors = ['#c9a24b','#e89b2d','#4a90b8','#e7cf8a'];
+    for (let i=0;i<24;i++) {
+      const dot=document.createElement('i');
+      dot.className='particle';
+      const size=Math.random()*7+3;
+      dot.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}vw;background:${particleColors[i%particleColors.length]};animation-duration:${12+Math.random()*13}s;animation-delay:${Math.random()*12}s`;
+      particles.appendChild(dot);
+    }
 
     let musicWanted = true;
     let pausedForVideo = false;
     let autoTourTimers = [];
     let isAutoScrolling = false;
 
-    function clearAutoTour() {
-      autoTourTimers.forEach((id) => clearTimeout(id));
-      autoTourTimers = [];
+    function clearAutoTour(){autoTourTimers.forEach(clearTimeout);autoTourTimers=[];}
+    function playBg(){
+      bgMusic.play().then(()=>{audioButton.textContent='🔊';}).catch(()=>{audioButton.textContent='🔇';});
     }
+    function pauseBg(){bgMusic.pause();audioButton.textContent='🔇';}
 
-    function playBg() {
-      bgMusic.play().then(() => { toggleBtn.textContent = '🔊'; }).catch(() => { toggleBtn.textContent = '🔇'; });
-    }
-    function pauseBg() {
-      bgMusic.pause();
-      toggleBtn.textContent = '🔇';
-    }
-
-    function startAutoNextFromBlessings() {
+    function showHome(scrollTargetId = null) {
       clearAutoTour();
-      const sequence = [
-        { id: 'blessings-section', delay: 0, block: 'start' },
-        { id: 'countdown-section', delay: 4500, block: 'center' },
-        { id: 'venue-section', delay: 9000, block: 'center' }
-      ];
+      pageVideo.classList.remove('active');
+      pageHome.classList.add('active');
+      if (scrollTargetId) {
+        const el = document.getElementById(scrollTargetId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
 
-      sequence.forEach(({ id, delay, block }) => {
-        const timerId = setTimeout(() => {
-          const el = document.getElementById(id);
-          if (!el) return;
-          isAutoScrolling = true;
-          el.scrollIntoView({ behavior: 'smooth', block });
-          setTimeout(() => { isAutoScrolling = false; }, 900);
-        }, delay);
-        autoTourTimers.push(timerId);
+    function startAutoTour(){
+      clearAutoTour();
+      const sequence=[
+        {id:'blessings-section',delay:0,block:'start'},
+        {id:'countdown-section',delay:4500,block:'center'},
+        {id:'venue-section',delay:9000,block:'center'}
+      ];
+      sequence.forEach(({id,delay,block})=>{
+        const timer=setTimeout(()=>{
+          const section=document.getElementById(id);
+          if(!section)return;
+          isAutoScrolling=true;
+          section.scrollIntoView({behavior:'smooth',block});
+          setTimeout(()=>{isAutoScrolling=false;},1000);
+        },delay);
+        autoTourTimers.push(timer);
       });
     }
 
-    ['wheel', 'touchstart', 'keydown'].forEach((evt) => {
-      window.addEventListener(evt, () => {
-        if (!isAutoScrolling) clearAutoTour();
-      }, { passive: true });
+    ['wheel','touchstart','keydown','pointerdown'].forEach(evt=>{
+      window.addEventListener(evt,()=>{if(!isAutoScrolling)clearAutoTour();},{passive:true});
     });
 
-    document.getElementById('open-btn').addEventListener('click', () => {
+    document.getElementById('open-btn').addEventListener('click',()=>{
       document.getElementById('entry-screen').classList.add('hidden');
-      musicWanted = true;
+      musicWanted=true;
       playBg();
     });
 
-    toggleBtn.addEventListener('click', () => {
-      if (!bgMusic.paused) { musicWanted = false; pauseBg(); }
-      else { musicWanted = true; playBg(); }
+    audioButton.addEventListener('click',()=>{
+      if(!bgMusic.paused){musicWanted=false;pauseBg();}
+      else{musicWanted=true;playBg();}
     });
 
-    document.getElementById('engagement-btn').addEventListener('click', () => {
+    document.getElementById('engagement-btn').addEventListener('click',()=>{
       clearAutoTour();
-      document.getElementById('video-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      if (!bgMusic.paused) { pausedForVideo = true; pauseBg(); }
-      vid.muted = false;
-      vid.play().catch(() => {});
+      pageHome.classList.remove('active');
+      pageVideo.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if(!bgMusic.paused){pausedForVideo=true;pauseBg();}
+      video.currentTime = 0;
+      video.muted = false;
+      video.play().catch(()=>{});
     });
 
-    vid.addEventListener('play', () => {
+    document.getElementById('back-from-video').addEventListener('click',()=>{
+      video.pause();
+      if(musicWanted||pausedForVideo){pausedForVideo=false;playBg();}
+      showHome();
+    });
+
+    document.getElementById('next-from-video').addEventListener('click',()=>{
+      video.pause();
+      if(musicWanted||pausedForVideo){pausedForVideo=false;playBg();}
+      showHome('blessings-section');
+      startAutoTour();
+    });
+
+    video.addEventListener('play',()=>{
       clearAutoTour();
-      if (!bgMusic.paused) { pausedForVideo = true; pauseBg(); }
+      if(!bgMusic.paused){pausedForVideo=true;pauseBg();}
     });
 
-    vid.addEventListener('ended', () => {
-      if (musicWanted || pausedForVideo) {
-        pausedForVideo = false;
-        playBg();
-      }
-      startAutoNextFromBlessings();
+    video.addEventListener('ended',()=>{
+      if(musicWanted||pausedForVideo){pausedForVideo=false;playBg();}
+      showHome('blessings-section');
+      startAutoTour();
     });
 
-    const targetDate = new Date('2027-02-06T10:00:00+05:30').getTime();
-    setInterval(() => {
-      const diff = Math.max(0, targetDate - Date.now());
-      document.getElementById('days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-      document.getElementById('hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
-      document.getElementById('minutes').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-      document.getElementById('seconds').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-    }, 1000);
+    const targetDate=new Date('2027-02-06T10:00:00+05:30').getTime();
+    function updateCountdown(){
+      const diff=Math.max(0,targetDate-Date.now());
+      document.getElementById('days').textContent=String(Math.floor(diff/86400000)).padStart(2,'0');
+      document.getElementById('hours').textContent=String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+      document.getElementById('minutes').textContent=String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+      document.getElementById('seconds').textContent=String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown,1000);
 
-    document.getElementById('calendar-btn').addEventListener('click', () => {
-      const ics = [
-        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Naveen & Preethi//Engagement//EN',
-        'BEGIN:VEVENT', 'DTSTART:20270206T043000Z', 'DTEND:20270206T083000Z',
+    document.getElementById('calendar-btn').addEventListener('click',()=>{
+      const ics=[
+        'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Naveen & Preethi//Engagement//EN',
+        'CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:naveen-preethi-engagement-20270206',
+        'DTSTAMP:20261227T000000Z','DTSTART:20270206T043000Z','DTEND:20270206T083000Z',
         'SUMMARY:Engagement of Naveen Johnson & Preethi Vinitha',
         'LOCATION:Thiruvizha Hall, Ambattur OT',
-        'END:VEVENT', 'END:VCALENDAR'
+        'DESCRIPTION:Engagement Ceremony of Naveen Johnson and Preethi Vinitha.',
+        'END:VEVENT','END:VCALENDAR'
       ].join('\r\n');
-      const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-      const a = document.createElement('a'); a.href = url; a.download = 'Naveen-Preethi-Engagement.ics'; a.click();
-      URL.revokeObjectURL(url);
+      const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});
+      const url=URL.createObjectURL(blob);
+      const link=document.createElement('a');
+      link.href=url;link.download='Naveen-Preethi-Engagement.ics';
+      document.body.appendChild(link);link.click();link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
     });
   </script>
 </body>
