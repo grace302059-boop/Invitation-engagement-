@@ -6,19 +6,17 @@
   <title>Engagement Invitation | Naveen Johnson & Preethi Vinitha</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --sky-blue: #4a90b8;
-      --powder-blue: #dcecf5;
-      --deep-blue: #1f4d68;
-      --ivory: #fffdf8;
-      --warm-cream: #fbf5e9;
+      --bg-top: #edf4f8;
+      --bg-bottom: #fbf6ec;
+      --card-bg: #fffdf7;
       --gold: #c9a24b;
-      --gold-light: #e7cf8a;
-      --marigold: #e89b2d;
-      --text-dark: #2c3e4c;
-      --text-muted: #5b6d7a;
+      --gold-deep: #9d7624;
+      --marigold: #e79622;
+      --ink: #2b2620;
+      --muted: #5e564c;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -26,257 +24,468 @@
 
     body {
       font-family: 'Montserrat', sans-serif;
-      background: linear-gradient(170deg, #cfe5f2 0%, var(--ivory) 38%, var(--warm-cream) 75%, #dcecf5 100%);
-      color: var(--text-dark);
+      background: linear-gradient(180deg, var(--bg-top) 0%, #f7f4ec 32%, var(--bg-bottom) 100%);
+      color: var(--ink);
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
     }
 
-    .floral-garland-top {
-      position: fixed; top: 0; left: 0; right: 0; height: 28px;
-      background: linear-gradient(180deg, rgba(201, 162, 75, 0.25) 0%, transparent 100%);
-      pointer-events: none; z-index: 3;
-      display: flex; justify-content: space-around; font-size: 1.2rem; opacity: 0.75;
+    /* Corner Marigold & Jasmine Garlands */
+    .garland {
+      position: fixed;
+      top: 0;
+      width: 170px;
+      max-width: 44vw;
+      z-index: 4;
+      pointer-events: none;
     }
-    .garland-drop { animation: sway 4s ease-in-out infinite alternate; transform-origin: top center; }
-    .garland-drop:nth-child(even) { animation-delay: 1.5s; }
-    @keyframes sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+    .garland.left { left: 0; }
+    .garland.right { right: 0; transform: scaleX(-1); }
 
-    #particles { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
-    .particle { position: absolute; border-radius: 50%; opacity: 0.45; animation: floatUp linear infinite; }
-    @keyframes floatUp {
-      0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+    /* Floating Gold Petals */
+    #petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .petal {
+      position: absolute;
+      width: 10px;
+      height: 6px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f3d27a, var(--marigold));
+      opacity: 0.45;
+      animation: drift linear infinite;
+    }
+    @keyframes drift {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
       15% { opacity: 0.55; }
-      85% { opacity: 0.5; }
-      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(108vh) rotate(360deg); opacity: 0; }
     }
 
+    /* Entry Cover */
     #entry-screen {
-      position: fixed; inset: 0; z-index: 100;
-      background: linear-gradient(145deg, #cde3f0 0%, #fffdf8 50%, #f7ebd2 100%);
-      display: flex; align-items: center; justify-content: center; text-align: center;
-      padding: 24px; transition: opacity 0.6s ease, visibility 0.6s ease;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: radial-gradient(circle at top, #e7f0f5 0%, #fbf6ec 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
     }
     #entry-screen.hidden { opacity: 0; visibility: hidden; }
     .entry-card {
-      background: rgba(255, 253, 248, 0.96);
-      border: 2px solid var(--gold); border-radius: 24px;
-      padding: 40px 26px; max-width: 420px; width: 100%;
-      box-shadow: 0 22px 55px rgba(31, 77, 104, 0.16);
-    }
-    .entry-emblem { font-size: 2rem; color: var(--gold); margin-bottom: 10px; letter-spacing: 6px; }
-    .entry-title { font-family: 'Great Vibes', cursive; font-size: 2.8rem; color: var(--deep-blue); line-height: 1.2; }
-    .entry-sub { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--text-muted); margin: 6px 0 24px; letter-spacing: 2px; text-transform: uppercase; }
-    .open-btn {
-      background: linear-gradient(135deg, var(--sky-blue), var(--deep-blue));
-      color: #fff; border: 1.5px solid var(--gold-light); padding: 14px 36px;
-      border-radius: 50px; font-size: 0.95rem; font-weight: 500; cursor: pointer;
-    }
-
-    .container { max-width: 960px; margin: 0 auto; padding: 44px 18px 100px; position: relative; z-index: 2; text-align: center; }
-
-    .audio-toggle {
-      position: fixed; bottom: 22px; right: 18px; z-index: 60;
-      background: var(--ivory); border: 2px solid var(--gold); color: var(--deep-blue);
-      width: 52px; height: 52px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; box-shadow: 0 6px 18px rgba(31, 77, 104, 0.25); font-size: 1.35rem;
-    }
-
-    .header-card {
-      background: rgba(255, 253, 248, 0.96); border: 2px solid var(--gold);
-      border-radius: 26px; padding: 38px 20px; margin-bottom: 30px;
-      box-shadow: 0 14px 38px rgba(31, 77, 104, 0.1);
-    }
-    .cross-icon { font-size: 2rem; color: var(--gold); margin-bottom: 6px; }
-    .dove-rings { font-size: 1.45rem; margin: 6px 0 12px; color: var(--marigold); letter-spacing: 6px; }
-    .verse { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.18rem; color: var(--deep-blue); max-width: 560px; margin: 0 auto 6px; }
-    .verse-ref { font-size: 0.85rem; color: var(--gold); font-weight: 600; margin-bottom: 16px; }
-    .intro-line { font-size: 0.84rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 8px; }
-    .couple-names { font-family: 'Great Vibes', cursive; font-size: clamp(2.5rem, 7.5vw, 4.1rem); color: var(--deep-blue); line-height: 1.25; }
-    .amp { color: var(--marigold); margin: 0 6px; }
-
-    .event-badge-btn {
-      display: inline-block; margin-top: 14px; padding: 12px 32px; border-radius: 50px;
-      background: linear-gradient(135deg, var(--powder-blue), #edf6fb);
-      border: 2px solid var(--gold); color: var(--deep-blue);
-      font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 700;
-      letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
-    }
-
-    .section-title { font-family: 'Cormorant Garamond', serif; font-size: 2.05rem; color: var(--deep-blue); margin: 38px 0 16px; display: inline-block; }
-    .section-title::after { content: ''; display: block; width: 65%; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 6px auto 0; }
-
-    .video-section { display: flex; flex-direction: column; align-items: center; margin-bottom: 24px; scroll-margin-top: 32px; }
-    .video-frame { width: 270px; max-width: 88vw; background: var(--ivory); border: 2.5px solid var(--gold); border-radius: 18px; padding: 8px; }
-    #invitation-video { width: 100%; max-height: 360px; border-radius: 12px; background: #1a2833; object-fit: contain; object-position: top center; display: block; }
-
-    /* Blessings & Family Notes (replaces photo cards) */
-    #blessings-section { scroll-margin-top: 28px; }
-    .blessings-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-      gap: 20px;
-    }
-    .blessing-card {
-      background: rgba(255, 253, 248, 0.96);
+      background: var(--card-bg);
       border: 2px solid var(--gold);
-      border-radius: 20px;
-      padding: 26px 20px;
-      box-shadow: 0 12px 28px rgba(31, 77, 104, 0.1);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      border-radius: 26px;
+      padding: 38px 26px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(72, 54, 24, 0.14);
     }
-    .blessing-icon { font-size: 1.8rem; }
-    .blessing-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--deep-blue);
+    .entry-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.8rem;
+      color: var(--ink);
+      line-height: 1.15;
     }
-    .blessing-role {
-      font-size: 0.78rem;
+    .entry-sub {
+      font-size: 0.82rem;
+      letter-spacing: 2.4px;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--marigold);
+      color: var(--gold-deep);
+      margin: 8px 0 24px;
       font-weight: 600;
     }
-    .blessing-quote {
+    .open-btn {
+      background: linear-gradient(180deg, #e5c473, var(--gold));
+      color: #241b0c;
+      border: 1px solid var(--gold-deep);
+      border-radius: 999px;
+      padding: 13px 32px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    /* Layout */
+    .page {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 26px 18px 110px;
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    /* Header Emblem & Names */
+    .emblem-wrap {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+    }
+    .verse {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-size: 1.15rem;
-      color: var(--text-dark);
-      line-height: 1.5;
+      color: var(--ink);
+      margin-top: 10px;
+    }
+    .verse-ref {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
+      margin-bottom: 18px;
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 11vw, 4.1rem);
+      color: var(--ink);
+      line-height: 1.05;
+      margin-top: 8px;
+    }
+    .amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.65rem;
+      color: var(--gold-deep);
+      display: block;
+      margin: 2px 0;
+    }
+    .invite-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.18rem;
+      color: var(--ink);
+      margin-top: 12px;
     }
 
-    .countdown-box { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .time-unit { background: var(--ivory); border: 1.5px solid var(--gold); border-radius: 14px; min-width: 76px; padding: 14px 10px; }
-    .time-val { font-family: 'Cormorant Garamond', serif; font-size: 1.95rem; font-weight: 700; color: var(--deep-blue); line-height: 1; }
-    .time-lbl { font-size: 0.7rem; text-transform: uppercase; color: var(--marigold); font-weight: 600; margin-top: 4px; }
+    .ceremony-btn {
+      margin-top: 14px;
+      padding: 12px 30px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(180deg, #f3dfaa, #d9b563);
+      color: #261d0f;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(157, 118, 36, 0.22);
+    }
 
-    .venue-card { background: var(--ivory); border: 2px solid var(--gold); border-radius: 22px; padding: 30px 20px; }
-    .venue-date { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; font-weight: 700; color: var(--deep-blue); }
-    .venue-place { font-size: 1.05rem; margin: 6px 0 20px; }
-    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    .action-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 50px; font-size: 0.88rem; text-decoration: none; cursor: pointer; }
-    .btn-primary { background: var(--deep-blue); color: #fff; border: 1px solid var(--gold-light); }
-    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--marigold)); color: #fff; border: none; }
-    .btn-outline { background: var(--ivory); color: var(--deep-blue); border: 1.5px solid var(--sky-blue); }
+    /* Section Headings with Gold Flourish */
+    .heading-wrap {
+      margin: 30px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .heading-wrap::before,
+    .heading-wrap::after {
+      content: '';
+      width: 54px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .heading-wrap::after {
+      background: linear-gradient(270deg, transparent, var(--gold));
+    }
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
 
-    footer { margin-top: 42px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.25rem; color: var(--deep-blue); }
+    /* Video Card */
+    #video-section { scroll-margin-top: 24px; }
+    .video-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: 0 12px 28px rgba(72, 54, 24, 0.1);
+    }
+    #invitation-video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      background: #1d252c;
+      display: block;
+    }
+
+    /* Blessings & Family Notes */
+    #blessings-section { scroll-margin-top: 24px; }
+    .blessings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .blessings-grid { grid-template-columns: 1fr; }
+    }
+    .blessing-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 16px 12px;
+      box-shadow: 0 8px 20px rgba(72, 54, 24, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .blessing-head {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .blessing-sub {
+      font-size: 0.74rem;
+      color: var(--gold-deep);
+      font-weight: 600;
+    }
+    .blessing-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+    .blessing-icon { font-size: 1.35rem; margin-top: 2px; }
+
+    /* Countdown */
+    .countdown-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .cd-box {
+      background: var(--card-bg);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 6px;
+      box-shadow: 0 6px 16px rgba(72, 54, 24, 0.08);
+    }
+    .cd-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .cd-lbl {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* When & Where */
+    .venue-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .venue-place {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 4px 0 16px;
+    }
+    .action-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: var(--card-bg);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(72, 54, 24, 0.07);
+    }
+
+    /* Floating Bottom-Right Audio Button */
+    .audio-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 80;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle at 35% 30%, #f8e8ba, #d8b566);
+      color: var(--ink);
+      font-size: 1.45rem;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(72, 54, 24, 0.24);
+    }
   </style>
 </head>
 <body>
 
   <audio id="bg-music" loop preload="auto"></audio>
 
-  <div class="floral-garland-top" aria-hidden="true">
-    <span class="garland-drop">🌼</span><span class="garland-drop">🌸</span><span class="garland-drop">✨</span>
-    <span class="garland-drop">🌼</span><span class="garland-drop">🌸</span><span class="garland-drop">✨</span>
-  </div>
-  <div id="particles"></div>
+  <!-- Corner Garlands SVG -->
+  <svg class="garland left" viewBox="0 0 180 220" aria-hidden="true">
+    <path d="M-10,0 Q60,95 155,195" fill="none" stroke="#4d7c3a" stroke-width="5" />
+    <g fill="#e79622">
+      <circle cx="15" cy="24" r="11" /><circle cx="38" cy="54" r="12" /><circle cx="64" cy="88" r="12" />
+      <circle cx="94" cy="124" r="11" /><circle cx="124" cy="158" r="11" /><circle cx="148" cy="186" r="10" />
+    </g>
+    <g fill="#fffdf7" stroke="#e5d7b5" stroke-width="1">
+      <circle cx="28" cy="40" r="6" /><circle cx="52" cy="72" r="6" /><circle cx="80" cy="108" r="6" />
+      <circle cx="110" cy="142" r="6" /><circle cx="136" cy="172" r="5" />
+    </g>
+  </svg>
+  <svg class="garland right" viewBox="0 0 180 220" aria-hidden="true">
+    <path d="M-10,0 Q60,95 155,195" fill="none" stroke="#4d7c3a" stroke-width="5" />
+    <g fill="#e79622">
+      <circle cx="15" cy="24" r="11" /><circle cx="38" cy="54" r="12" /><circle cx="64" cy="88" r="12" />
+      <circle cx="94" cy="124" r="11" /><circle cx="124" cy="158" r="11" /><circle cx="148" cy="186" r="10" />
+    </g>
+    <g fill="#fffdf7" stroke="#e5d7b5" stroke-width="1">
+      <circle cx="28" cy="40" r="6" /><circle cx="52" cy="72" r="6" /><circle cx="80" cy="108" r="6" />
+      <circle cx="110" cy="142" r="6" /><circle cx="136" cy="172" r="5" />
+    </g>
+  </svg>
 
-  <button class="audio-toggle" id="audio-toggle" title="Toggle Music" aria-label="Toggle Music">🔇</button>
+  <div id="petals"></div>
 
   <div id="entry-screen">
     <div class="entry-card">
-      <div class="entry-emblem">🕊️ 💍 🕊️</div>
-      <div class="entry-title">Naveen &amp; Preethi</div>
+      <div class="entry-names">Naveen &amp; Preethi</div>
       <div class="entry-sub">Engagement Ceremony</div>
-      <button class="open-btn" id="open-btn">Tap to Open Invitation</button>
+      <button type="button" class="open-btn" id="open-btn">Tap to Open Invitation</button>
     </div>
   </div>
 
-  <main class="container">
-    <section class="header-card">
-      <div class="cross-icon">✝</div>
-      <p class="verse">“The Lord has done great things for us, and we are filled with joy.”</p>
-      <p class="verse-ref">Psalm 126:3</p>
-      <div class="dove-rings" aria-hidden="true">🕊️ 💍 🕊️</div>
-      <p class="intro-line">Together with our Families</p>
-      <h1 class="couple-names">Naveen Johnson <span class="amp">&amp;</span> Preethi Vinitha</h1>
-      <p class="intro-line" style="margin-top: 10px;">Joyfully invite you to celebrate their</p>
-      <button type="button" class="event-badge-btn" id="engagement-btn">Engagement Ceremony</button>
-    </section>
+  <main class="page">
+    <div class="emblem-wrap" aria-hidden="true">
+      <svg width="136" height="72" viewBox="0 0 136 72">
+        <path d="M68 6 V44 M54 18 H82" stroke="#c9a24b" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M46 34 C32 22 16 25 8 33 C20 35 28 40 33 48 C40 46 46 42 52 38 Z" fill="#e9d298" />
+        <path d="M90 34 C104 22 120 25 128 33 C116 35 108 40 103 48 C96 46 90 42 84 38 Z" fill="#e9d298" />
+        <circle cx="57" cy="55" r="11" fill="none" stroke="#c9a24b" stroke-width="3.2" />
+        <circle cx="79" cy="55" r="11" fill="none" stroke="#c9a24b" stroke-width="3.2" />
+      </svg>
+    </div>
 
-    <section class="video-section" id="video-section">
-      <h2 class="section-title">Video Invitation</h2>
-      <div class="video-frame">
+    <p class="verse">“The Lord has done great things for us, and we are filled with joy.”</p>
+    <p class="verse-ref">— Psalm 126:3</p>
+
+    <p class="eyebrow">Together with our Families</p>
+    <h1 class="names">
+      Naveen Johnson
+      <span class="amp">&amp;</span>
+      Preethi Vinitha
+    </h1>
+    <p class="invite-sub">Joyfully invite you to celebrate their</p>
+    <button type="button" class="ceremony-btn" id="engagement-btn">Engagement Ceremony</button>
+
+    <section id="video-section">
+      <div class="heading-wrap"><h2>Video Invitation</h2></div>
+      <div class="video-card">
         <video id="invitation-video" controls playsinline preload="metadata"></video>
       </div>
     </section>
 
-    <!-- Blessings & Family Notes -->
     <section id="blessings-section">
-      <h2 class="section-title">Blessings &amp; Family Notes</h2>
+      <div class="heading-wrap"><h2>Blessings &amp; Family Notes</h2></div>
       <div class="blessings-grid">
         <article class="blessing-card">
-          <div class="blessing-icon">🙏</div>
-          <div class="blessing-role">Parents</div>
-          <div class="blessing-title">Father &amp; Mother</div>
-          <p class="blessing-quote">“May God’s grace guide your home with wisdom, peace, and lifelong devotion.”</p>
+          <div>
+            <div class="blessing-head">Parents' Blessing</div>
+            <div class="blessing-sub">Father &amp; Mother</div>
+            <p class="blessing-text">“May God’s grace guide your home with wisdom, peace, and lifelong devotion.”</p>
+          </div>
+          <div class="blessing-icon" aria-hidden="true">🙏</div>
         </article>
 
         <article class="blessing-card">
-          <div class="blessing-icon">💐</div>
-          <div class="blessing-role">Family</div>
-          <div class="blessing-title">Brother &amp; Sister</div>
-          <p class="blessing-quote">“Wishing you endless laughter, shared dreams, and joyful milestones ahead.”</p>
+          <div>
+            <div class="blessing-head">Family Wishes</div>
+            <div class="blessing-sub">Brother &amp; Sister</div>
+            <p class="blessing-text">“Wishing you endless laughter, shared dreams, and joyful milestones ahead.”</p>
+          </div>
+          <div class="blessing-icon" aria-hidden="true">💐</div>
         </article>
 
         <article class="blessing-card">
-          <div class="blessing-icon">💍</div>
-          <div class="blessing-role">Bride &amp; Groom</div>
-          <div class="blessing-title">Naveen &amp; Preethi</div>
-          <p class="blessing-quote">“Grateful for every prayer and presence as we begin this new chapter together.”</p>
+          <div>
+            <div class="blessing-head">Our Promise</div>
+            <div class="blessing-sub">Naveen &amp; Preethi</div>
+            <p class="blessing-text">“Grateful for every prayer and presence as we begin this new chapter together.”</p>
+          </div>
+          <div class="blessing-icon" aria-hidden="true">💍</div>
         </article>
       </div>
     </section>
 
     <section id="countdown-section">
-      <h2 class="section-title">Counting Down to the Day</h2>
-      <div class="countdown-box">
-        <div class="time-unit"><div class="time-val" id="days">00</div><div class="time-lbl">Days</div></div>
-        <div class="time-unit"><div class="time-val" id="hours">00</div><div class="time-lbl">Hours</div></div>
-        <div class="time-unit"><div class="time-val" id="minutes">00</div><div class="time-lbl">Mins</div></div>
-        <div class="time-unit"><div class="time-val" id="seconds">00</div><div class="time-lbl">Secs</div></div>
+      <div class="heading-wrap"><h2>Counting Down to the Day</h2></div>
+      <div class="countdown-row">
+        <div class="cd-box"><div class="cd-num" id="days">00</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-box"><div class="cd-num" id="hours">00</div><div class="cd-lbl">Hours</div></div>
+        <div class="cd-box"><div class="cd-num" id="minutes">00</div><div class="cd-lbl">Mins</div></div>
+        <div class="cd-box"><div class="cd-num" id="seconds">00</div><div class="cd-lbl">Secs</div></div>
       </div>
     </section>
 
     <section>
-      <h2 class="section-title">When &amp; Where</h2>
-      <div class="venue-card">
-        <div class="venue-date">Saturday, 06 February 2027</div>
-        <div class="venue-place">Thiruvizha Hall, Ambattur OT</div>
-        <div class="btn-row">
-          <a class="action-btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Thiruvizha+Hall+Ambattur+OT" target="_blank" rel="noopener">📍 Open in Google Maps</a>
-          <button class="action-btn btn-gold" id="calendar-btn">📅 Save to Calendar</button>
-          <a class="action-btn btn-outline" href="https://wa.me/919893098690?text=We%20are%20delighted%20to%20join%20the%20Engagement%20of%20Naveen%20Johnson%20%26%20Preethi%20Vinitha%20on%2006%20February%202027%20at%20Thiruvizha%20Hall%2C%20Ambattur%20OT!" target="_blank" rel="noopener">💬 RSVP on WhatsApp</a>
-        </div>
+      <div class="heading-wrap"><h2>When &amp; Where</h2></div>
+      <div class="venue-date">Saturday, 06 February 2027</div>
+      <div class="venue-place">Thiruvizha Hall, Ambattur OT</div>
+      <div class="action-pills">
+        <a class="pill" href="https://www.google.com/maps/search/?api=1&query=Thiruvizha+Hall+Ambattur+OT" target="_blank" rel="noopener">📍 Open in Google Maps</a>
+        <button type="button" class="pill" id="calendar-btn">📅 Save to Calendar</button>
+        <a class="pill" href="https://wa.me/919893098690?text=We%20are%20delighted%20to%20join%20the%20Engagement%20of%20Naveen%20Johnson%20%26%20Preethi%20Vinitha%20on%2006%20February%202027%20at%20Thiruvizha%20Hall%2C%20Ambattur%20OT!" target="_blank" rel="noopener">💬 RSVP on WhatsApp</a>
       </div>
     </section>
-
-    <footer>Your presence will make our special moment even more beautiful.</footer>
   </main>
 
+  <button type="button" class="audio-fab" id="audio-toggle" title="Toggle Music" aria-label="Toggle Music">🔇</button>
+
   <script>
-    const particlesEl = document.getElementById('particles');
-    const colors = ['#c9a24b', '#e89b2d', '#4a90b8', '#e7cf8a'];
-    for (let i = 0; i < 22; i++) {
-      const p = document.createElement('div');
-      p.className = 'particle';
-      const s = Math.random() * 8 + 4;
-      p.style.width = s + 'px'; p.style.height = s + 'px';
-      p.style.left = Math.random() * 100 + 'vw';
-      p.style.background = colors[i % colors.length];
-      p.style.animationDuration = (Math.random() * 10 + 12) + 's';
-      p.style.animationDelay = (Math.random() * 10) + 's';
-      particlesEl.appendChild(p);
+    const petalsEl = document.getElementById('petals');
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement('div');
+      el.className = 'petal';
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (Math.random() * 8 + 10) + 's';
+      el.style.animationDelay = (Math.random() * 8) + 's';
+      petalsEl.appendChild(el);
     }
 
-    const v = 'v=20261227-blessings';
+    const v = 'v=20261227-new';
     const bgMusic = document.getElementById('bg-music');
     const vid = document.getElementById('invitation-video');
     const toggleBtn = document.getElementById('audio-toggle');
@@ -326,13 +535,15 @@
     });
 
     const targetDate = new Date('2027-02-06T10:00:00+05:30').getTime();
-    setInterval(() => {
+    function tick() {
       const diff = Math.max(0, targetDate - Date.now());
       document.getElementById('days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
       document.getElementById('hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
       document.getElementById('minutes').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
       document.getElementById('seconds').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-    }, 1000);
+    }
+    tick();
+    setInterval(tick, 1000);
 
     document.getElementById('calendar-btn').addEventListener('click', () => {
       const ics = [
@@ -343,7 +554,10 @@
         'END:VEVENT', 'END:VCALENDAR'
       ].join('\r\n');
       const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-      const a = document.createElement('a'); a.href = url; a.download = 'Naveen-Preethi-Engagement.ics'; a.click();
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Naveen-Preethi-Engagement.ics';
+      a.click();
       URL.revokeObjectURL(url);
     });
   </script>
