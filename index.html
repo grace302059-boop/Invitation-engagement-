@@ -39,7 +39,7 @@
       padding:36px 22px 48px;text-align:center;
       background:
         linear-gradient(180deg,rgba(20,16,12,.14) 0%,rgba(20,16,12,.25) 55%,rgba(20,16,12,.72) 100%),
-        url('./58551.png?v=20261227-full') center/cover no-repeat;
+        url('./58551.png?v=20261227-outro') center/cover no-repeat;
       transition:opacity .7s,visibility .7s;
     }
     .entry.hidden{opacity:0;visibility:hidden}
@@ -135,9 +135,7 @@
       border:1px solid #e7cf8a;background:#fbf5e9;margin-bottom:4px;
       display:flex;align-items:center;justify-content:center;
     }
-    .blessing-photo-wrap img{
-      width:100%;height:auto;max-height:460px;object-fit:contain;display:block;
-    }
+    .blessing-photo-wrap img{width:100%;height:auto;max-height:460px;object-fit:contain;display:block}
     .role{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:#d28b25;font-weight:700}
     .blessing h3{font:700 1.5rem "Cormorant Garamond",serif;color:var(--blue)}
     .blessing p{font:italic 1.08rem/1.48 "Cormorant Garamond",serif}
@@ -153,6 +151,8 @@
     .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
     footer{margin-top:48px;color:var(--blue);font:italic 1.4rem "Cormorant Garamond",serif}
     .audio-toggle{position:fixed;right:18px;bottom:18px;z-index:60;width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);background:#fffdf8;color:var(--blue);font-size:1.3rem;box-shadow:0 8px 25px #1f4d6840}
+
+    .outro-note{margin-top:16px;font:italic 1.35rem "Cormorant Garamond",serif;color:var(--blue)}
 
     @media(max-width:700px){main{padding:48px 14px 80px}.hero{padding:35px 16px}.blessings{grid-template-columns:1fr;gap:22px}.section{margin-top:44px}.blessing{padding:14px 14px 18px}.venue-date{font-size:1.55rem}}
     @media(max-width:390px){.time{min-width:72px}}
@@ -202,7 +202,7 @@
         <div class="blessings">
           <article class="blessing" id="card-parents">
             <div class="blessing-photo-wrap">
-              <img src="./58548.png?v=20261227-full" alt="Parents and Preethi" loading="eager" decoding="async" />
+              <img src="./58548.png?v=20261227-outro" alt="Parents and Preethi" loading="eager" decoding="async" />
             </div>
             <div class="role">Parents</div>
             <h3>Father &amp; Mother</h3>
@@ -211,7 +211,7 @@
 
           <article class="blessing" id="card-siblings">
             <div class="blessing-photo-wrap">
-              <img src="./58549.png?v=20261227-full" alt="Brother, Sister and Preethi" loading="eager" decoding="async" />
+              <img src="./58549.png?v=20261227-outro" alt="Brother, Sister and Preethi" loading="eager" decoding="async" />
             </div>
             <div class="role">Family</div>
             <h3>Brother &amp; Sister</h3>
@@ -220,7 +220,7 @@
 
           <article class="blessing" id="card-family">
             <div class="blessing-photo-wrap">
-              <img src="./58550.png?v=20261227-full" alt="Complete Family Portrait" loading="eager" decoding="async" />
+              <img src="./58550.png?v=20261227-outro" alt="Complete Family Portrait" loading="eager" decoding="async" />
             </div>
             <div class="role">Family Story</div>
             <h3>Together as One</h3>
@@ -248,6 +248,7 @@
             <a class="btn btn-blue" href="https://www.google.com/maps/search/?api=1&amp;query=Thiruvizha+Hall+Ambattur+OT" target="_blank" rel="noopener">📍 Google Maps</a>
             <button class="btn btn-gold" id="calendar-btn" type="button">📅 Save to Calendar</button>
             <a class="btn btn-outline" href="https://wa.me/919893098690?text=We%20are%20delighted%20to%20join%20the%20Engagement%20of%20Naveen%20Johnson%20%26%20Preethi%20Vinitha%20on%2006%20February%202027%20at%20Thiruvizha%20Hall%2C%20Ambattur%20OT!" target="_blank" rel="noopener">💬 RSVP on WhatsApp</a>
+            <button class="btn btn-blue" id="open-outro-btn" type="button">Next → Thank You</button>
           </div>
         </div>
       </section>
@@ -272,18 +273,40 @@
         </div>
       </section>
     </div>
+
+    <!-- PAGE 3: Last Page (video_1.mp4 muted, bgMusic keeps playing) -->
+    <div class="page-view" id="page-outro">
+      <section class="panel video-page">
+        <div class="page-top-bar">
+          <button class="btn btn-outline" id="back-from-outro" type="button">← Back to Invitation</button>
+          <span class="eyebrow">Thank You</span>
+        </div>
+        <h2 class="section-title">Thank You</h2>
+        <div class="video-layout">
+          <div class="video-frame">
+            <video id="outro-video" muted playsinline preload="metadata"></video>
+          </div>
+        </div>
+        <p class="outro-note">With love &amp; prayers — Naveen Johnson &amp; Preethi Vinitha</p>
+      </section>
+    </div>
   </main>
 
   <script>
-    const version = 'v=20261227-full';
+    const version = 'v=20261227-outro';
     const bgMusic = document.getElementById('bg-music');
     const video = document.getElementById('invitation-video');
+    const outroVideo = document.getElementById('outro-video');
     const audioButton = document.getElementById('audio-toggle');
     const pageHome = document.getElementById('page-home');
     const pageVideo = document.getElementById('page-video');
+    const pageOutro = document.getElementById('page-outro');
 
     bgMusic.src = `./engagement.mp3?${version}`;
     video.src = `./engagement-video.mp4?${version}`;
+    outroVideo.src = `./video_1.mp4?${version}`;
+    outroVideo.muted = true;
+    outroVideo.volume = 0;
 
     const particles = document.getElementById('particles');
     const particleColors = ['#c9a24b','#e89b2d','#4a90b8','#e7cf8a'];
@@ -380,19 +403,34 @@
     }
     function pauseBg(){bgMusic.pause();audioButton.textContent='🔇';}
 
+    function showPage(targetPage) {
+      [pageHome, pageVideo, pageOutro].forEach((p) => p.classList.remove('active'));
+      targetPage.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
     function showHome(scrollTargetId = null) {
       clearAutoTour();
-      pageVideo.classList.remove('active');
-      pageHome.classList.add('active');
+      outroVideo.pause();
+      showPage(pageHome);
       if (scrollTargetId) {
         const el = document.getElementById(scrollTargetId);
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
 
-    // Slow step-by-step scroll through EVERY family photo card
+    function showOutroPage() {
+      clearAutoTour();
+      video.pause();
+      showPage(pageOutro);
+      // Keep engagement.mp3 playing; play video_1.mp4 muted
+      if (musicWanted) playBg();
+      outroVideo.muted = true;
+      outroVideo.volume = 0;
+      outroVideo.currentTime = 0;
+      outroVideo.play().catch(()=>{});
+    }
+
     function startAutoTour(){
       clearAutoTour();
       const sequence=[
@@ -432,9 +470,8 @@
 
     document.getElementById('engagement-btn').addEventListener('click',()=>{
       clearAutoTour();
-      pageHome.classList.remove('active');
-      pageVideo.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      outroVideo.pause();
+      showPage(pageVideo);
       if(!bgMusic.paused){pausedForVideo=true;pauseBg();}
       video.currentTime = 0;
       video.muted = false;
@@ -454,6 +491,12 @@
       startAutoTour();
     });
 
+    document.getElementById('open-outro-btn').addEventListener('click', showOutroPage);
+    document.getElementById('back-from-outro').addEventListener('click', () => {
+      outroVideo.pause();
+      showHome('venue-section');
+    });
+
     video.addEventListener('play',()=>{
       clearAutoTour();
       if(!bgMusic.paused){pausedForVideo=true;pauseBg();}
@@ -463,6 +506,11 @@
       if(musicWanted||pausedForVideo){pausedForVideo=false;playBg();}
       showHome('card-parents');
       startAutoTour();
+    });
+
+    // When video_1.mp4 ends on Thank You frame, keep bgMusic playing
+    outroVideo.addEventListener('ended',()=>{
+      if(musicWanted) playBg();
     });
 
     const targetDate=new Date('2027-02-06T10:00:00+05:30').getTime();
