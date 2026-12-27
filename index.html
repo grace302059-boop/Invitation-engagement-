@@ -39,7 +39,7 @@
       padding:36px 22px 48px;text-align:center;
       background:
         linear-gradient(180deg,rgba(20,16,12,.14) 0%,rgba(20,16,12,.25) 55%,rgba(20,16,12,.72) 100%),
-        url('./58551.png?v=20261227-story') center/cover no-repeat;
+        url('./58551.png?v=20261227-full') center/cover no-repeat;
       transition:opacity .7s,visibility .7s;
     }
     .entry.hidden{opacity:0;visibility:hidden}
@@ -122,19 +122,21 @@
 
     .section{margin-top:54px;scroll-margin-top:25px}
 
-    /* Blessings & Family Notes with Photos */
-    .blessings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    /* Blessings & Family Notes — FULL photos without cropping */
+    .blessings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
     .blessing{
       padding:14px 14px 20px;border:1px solid var(--gold);border-radius:22px;
       background:#fffdf8ef;box-shadow:0 10px 28px #1f4d6810;
       display:flex;flex-direction:column;align-items:center;gap:8px;overflow:hidden;
+      scroll-margin-top:28px;
     }
     .blessing-photo-wrap{
-      width:100%;aspect-ratio:3 / 4;border-radius:16px;overflow:hidden;
-      border:1px solid #e7cf8a;background:#f3e9d2;margin-bottom:4px;
+      width:100%;height:auto;border-radius:16px;overflow:hidden;
+      border:1px solid #e7cf8a;background:#fbf5e9;margin-bottom:4px;
+      display:flex;align-items:center;justify-content:center;
     }
     .blessing-photo-wrap img{
-      width:100%;height:100%;object-fit:cover;object-position:top center;display:block;
+      width:100%;height:auto;max-height:460px;object-fit:contain;display:block;
     }
     .role{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:#d28b25;font-weight:700}
     .blessing h3{font:700 1.5rem "Cormorant Garamond",serif;color:var(--blue)}
@@ -152,7 +154,7 @@
     footer{margin-top:48px;color:var(--blue);font:italic 1.4rem "Cormorant Garamond",serif}
     .audio-toggle{position:fixed;right:18px;bottom:18px;z-index:60;width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);background:#fffdf8;color:var(--blue);font-size:1.3rem;box-shadow:0 8px 25px #1f4d6840}
 
-    @media(max-width:700px){main{padding:48px 14px 80px}.hero{padding:35px 16px}.blessings{grid-template-columns:1fr}.section{margin-top:44px}.blessing{padding:14px 14px 18px}.venue-date{font-size:1.55rem}}
+    @media(max-width:700px){main{padding:48px 14px 80px}.hero{padding:35px 16px}.blessings{grid-template-columns:1fr;gap:22px}.section{margin-top:44px}.blessing{padding:14px 14px 18px}.venue-date{font-size:1.55rem}}
     @media(max-width:390px){.time{min-width:72px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
@@ -198,27 +200,27 @@
       <section class="section" id="blessings-section">
         <h2 class="section-title">Blessings &amp; Family Notes</h2>
         <div class="blessings">
-          <article class="blessing">
+          <article class="blessing" id="card-parents">
             <div class="blessing-photo-wrap">
-              <img src="./58548.png?v=20261227-story" alt="Parents and Preethi" loading="eager" decoding="async" />
+              <img src="./58548.png?v=20261227-full" alt="Parents and Preethi" loading="eager" decoding="async" />
             </div>
             <div class="role">Parents</div>
             <h3>Father &amp; Mother</h3>
             <p>“May God’s grace guide your home with wisdom, peace, and lifelong devotion.”</p>
           </article>
 
-          <article class="blessing">
+          <article class="blessing" id="card-siblings">
             <div class="blessing-photo-wrap">
-              <img src="./58549.png?v=20261227-story" alt="Brother, Sister and Preethi" loading="eager" decoding="async" />
+              <img src="./58549.png?v=20261227-full" alt="Brother, Sister and Preethi" loading="eager" decoding="async" />
             </div>
             <div class="role">Family</div>
             <h3>Brother &amp; Sister</h3>
             <p>“Wishing you endless laughter, shared dreams, and joyful milestones ahead.”</p>
           </article>
 
-          <article class="blessing">
+          <article class="blessing" id="card-family">
             <div class="blessing-photo-wrap">
-              <img src="./58550.png?v=20261227-story" alt="Complete Family Portrait" loading="eager" decoding="async" />
+              <img src="./58550.png?v=20261227-full" alt="Complete Family Portrait" loading="eager" decoding="async" />
             </div>
             <div class="role">Family Story</div>
             <h3>Together as One</h3>
@@ -273,7 +275,7 @@
   </main>
 
   <script>
-    const version = 'v=20261227-story';
+    const version = 'v=20261227-full';
     const bgMusic = document.getElementById('bg-music');
     const video = document.getElementById('invitation-video');
     const audioButton = document.getElementById('audio-toggle');
@@ -384,18 +386,21 @@
       pageHome.classList.add('active');
       if (scrollTargetId) {
         const el = document.getElementById(scrollTargetId);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
 
+    // Slow step-by-step scroll through EVERY family photo card
     function startAutoTour(){
       clearAutoTour();
       const sequence=[
-        {id:'blessings-section',delay:0,block:'start'},
-        {id:'countdown-section',delay:4500,block:'center'},
-        {id:'venue-section',delay:9000,block:'center'}
+        {id:'card-parents',delay:0,block:'center'},
+        {id:'card-siblings',delay:5000,block:'center'},
+        {id:'card-family',delay:10000,block:'center'},
+        {id:'countdown-section',delay:15500,block:'center'},
+        {id:'venue-section',delay:20000,block:'center'}
       ];
       sequence.forEach(({id,delay,block})=>{
         const timer=setTimeout(()=>{
@@ -403,7 +408,7 @@
           if(!section)return;
           isAutoScrolling=true;
           section.scrollIntoView({behavior:'smooth',block});
-          setTimeout(()=>{isAutoScrolling=false;},1000);
+          setTimeout(()=>{isAutoScrolling=false;},1200);
         },delay);
         autoTourTimers.push(timer);
       });
@@ -445,7 +450,7 @@
     document.getElementById('next-from-video').addEventListener('click',()=>{
       video.pause();
       if(musicWanted||pausedForVideo){pausedForVideo=false;playBg();}
-      showHome('blessings-section');
+      showHome('card-parents');
       startAutoTour();
     });
 
@@ -456,7 +461,7 @@
 
     video.addEventListener('ended',()=>{
       if(musicWanted||pausedForVideo){pausedForVideo=false;playBg();}
-      showHome('blessings-section');
+      showHome('card-parents');
       startAutoTour();
     });
 
