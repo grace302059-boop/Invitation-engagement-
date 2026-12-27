@@ -27,6 +27,10 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Montserrat', sans-serif;
       background: linear-gradient(170deg, #cfe5f2 0%, var(--ivory) 38%, var(--warm-cream) 75%, #dcecf5 100%);
@@ -36,7 +40,7 @@
       position: relative;
     }
 
-    /* Top Floral Hanging Garland Decoration (Eternal Bloom style) */
+    /* Top Floral Hanging Garland Decoration */
     .floral-garland-top {
       position: fixed;
       top: 0;
@@ -166,29 +170,30 @@
     .container {
       max-width: 960px;
       margin: 0 auto;
-      padding: 48px 20px 76px;
+      padding: 48px 20px 96px;
       position: relative;
       z-index: 2;
       text-align: center;
     }
 
+    /* Music Button moved to BOTTOM-RIGHT */
     .audio-toggle {
       position: fixed;
-      top: 18px;
-      right: 16px;
-      z-index: 50;
+      bottom: 22px;
+      right: 18px;
+      z-index: 60;
       background: var(--ivory);
-      border: 1.5px solid var(--gold);
+      border: 2px solid var(--gold);
       color: var(--deep-blue);
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-      font-size: 1.15rem;
+      box-shadow: 0 6px 18px rgba(31, 77, 104, 0.22);
+      font-size: 1.25rem;
     }
 
     /* Hero / Header Card */
@@ -246,19 +251,28 @@
       font-size: clamp(2.1rem, 5.2vw, 3.2rem);
       margin: 0 6px;
     }
-    .event-badge {
+    /* Clickable Engagement Ceremony Button */
+    .event-badge-btn {
       display: inline-block;
       margin-top: 14px;
-      padding: 9px 30px;
+      padding: 12px 34px;
       border-radius: 50px;
       background: linear-gradient(135deg, var(--powder-blue), #edf6fb);
-      border: 1.5px solid var(--gold);
+      border: 2px solid var(--gold);
       color: var(--deep-blue);
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.38rem;
       font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(31, 77, 104, 0.14);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .event-badge-btn:hover,
+    .event-badge-btn:active {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(31, 77, 104, 0.22);
     }
 
     /* Section Headings */
@@ -285,6 +299,7 @@
       flex-direction: column;
       align-items: center;
       margin-bottom: 26px;
+      scroll-margin-top: 40px;
     }
     .video-frame {
       width: 260px;
@@ -307,6 +322,9 @@
     }
 
     /* Family Portraits Grid */
+    #families-section {
+      scroll-margin-top: 32px;
+    }
     .family-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -472,7 +490,7 @@
 
   <!-- Background Song -->
   <audio id="bg-music" loop preload="auto">
-    <source src="Wedding Bells.mp3" type="audio/mpeg" />
+    <source src="./Wedding Bells.mp3" type="audio/mpeg" />
   </audio>
 
   <!-- Hanging Floral Border -->
@@ -488,7 +506,7 @@
   <!-- Floating Particles -->
   <div id="particles"></div>
 
-  <!-- Audio Toggle -->
+  <!-- Audio Toggle (Bottom Right) -->
   <button class="audio-toggle" id="audio-toggle" title="Toggle Music" aria-label="Toggle Music">🔇</button>
 
   <!-- Entry Cover Screen -->
@@ -514,28 +532,36 @@
         Naveen Johnson <span class="amp">&amp;</span> Preethi Vinitha
       </h1>
       <p class="intro-line" style="margin-top: 10px;">Joyfully invite you to celebrate their</p>
-      <div class="event-badge">Engagement Ceremony</div>
+      <button type="button" class="event-badge-btn" id="engagement-btn">
+        Engagement Ceremony
+      </button>
     </section>
 
     <!-- Video Section -->
-    <section class="video-section reveal">
+    <section class="video-section reveal" id="video-section">
       <h2 class="section-title">Video Invitation</h2>
       <div class="video-frame">
         <video id="invitation-video" controls playsinline preload="metadata">
-          <source src="engagement-video.mp4" type="video/mp4" />
+          <source src="./engagement-video.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
       </div>
     </section>
 
-    <!-- Family Portraits -->
-    <section class="reveal">
+    <!-- Family Portraits (Next Page after video ends) -->
+    <section class="reveal" id="families-section">
       <h2 class="section-title">With Love, Our Families</h2>
       <div class="family-grid">
         <!-- Father & Mother -->
         <div class="family-card">
           <div class="photo-box">
-            <img src="56711.png" alt="Father and Mother" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <img
+              src="https://raw.githubusercontent.com/grace302059-boop/Invitation-engagement-/main/56711.png"
+              data-local="./56711.png"
+              alt="Father and Mother"
+              loading="eager"
+              onerror="if(this.dataset.tried!=='1'){this.dataset.tried='1';this.src=this.dataset.local;}else{this.style.display='none';this.nextElementSibling.style.display='block';}"
+            />
             <div class="photo-fallback" style="display:none;">
               <strong>56711.png</strong>
               Check file in the same folder as <code>index.html</code>
@@ -548,7 +574,13 @@
         <!-- Daughter & Husband -->
         <div class="family-card">
           <div class="photo-box">
-            <img src="55829.jpg" alt="Daughter and Husband" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <img
+              src="https://raw.githubusercontent.com/grace302059-boop/Invitation-engagement-/main/55829.jpg"
+              data-local="./55829.jpg"
+              alt="Daughter and Husband"
+              loading="eager"
+              onerror="if(this.dataset.tried!=='1'){this.dataset.tried='1';this.src=this.dataset.local;}else{this.style.display='none';this.nextElementSibling.style.display='block';}"
+            />
             <div class="photo-fallback" style="display:none;">
               <strong>55829.jpg</strong>
               Check file in the same folder as <code>index.html</code>
@@ -561,7 +593,13 @@
         <!-- Bride & Groom -->
         <div class="family-card">
           <div class="photo-box">
-            <img src="52190.jpg" alt="Naveen Johnson and Preethi Vinitha" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <img
+              src="https://raw.githubusercontent.com/grace302059-boop/Invitation-engagement-/main/52190.jpg"
+              data-local="./52190.jpg"
+              alt="Naveen Johnson and Preethi Vinitha"
+              loading="eager"
+              onerror="if(this.dataset.tried!=='1'){this.dataset.tried='1';this.src=this.dataset.local;}else{this.style.display='none';this.nextElementSibling.style.display='block';}"
+            />
             <div class="photo-fallback" style="display:none;">
               <strong>52190.jpg</strong>
               Check file in the same folder as <code>index.html</code>
@@ -574,7 +612,7 @@
     </section>
 
     <!-- Countdown -->
-    <section class="reveal">
+    <section class="reveal" id="countdown-section">
       <h2 class="section-title">Counting Down to the Day</h2>
       <div class="countdown-box" id="countdown">
         <div class="time-unit"><div class="time-val" id="days">00</div><div class="time-lbl">Days</div></div>
@@ -661,7 +699,7 @@
             entry.target.classList.add('visible');
           }
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.1 });
       revealEls.forEach((el) => observer.observe(el));
     }
 
@@ -669,14 +707,30 @@
       document.getElementById('entry-screen').classList.add('hidden');
       startMusic();
       showReveals();
-      // Immediately reveal header card
       revealEls[0].classList.add('visible');
     });
 
-    // Pause song when video plays
+    // Engagement Ceremony Button -> Scroll to Video & Auto-play
     const vid = document.getElementById('invitation-video');
+    const videoSection = document.getElementById('video-section');
+    const familiesSection = document.getElementById('families-section');
+
+    document.getElementById('engagement-btn').addEventListener('click', () => {
+      videoSection.classList.add('visible');
+      videoSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (isPlaying) stopMusic();
+      vid.play().catch(() => {});
+    });
+
+    // Pause background song when video plays
     vid.addEventListener('play', () => {
       if (isPlaying) stopMusic();
+    });
+
+    // When video finishes -> Automatically go to Next Page (Families section)
+    vid.addEventListener('ended', () => {
+      familiesSection.classList.add('visible');
+      familiesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     // Countdown Timer to Saturday, 06 February 2027
