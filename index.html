@@ -21,15 +21,8 @@
       --text-muted: #5b6d7a;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Montserrat', sans-serif;
@@ -40,12 +33,9 @@
       position: relative;
     }
 
-    /* Top Floral Hanging Garland Decoration */
     .floral-garland-top {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 28px;
       background: linear-gradient(180deg, rgba(201, 162, 75, 0.25) 0%, transparent 100%);
       pointer-events: none;
@@ -55,32 +45,12 @@
       font-size: 1.2rem;
       opacity: 0.75;
     }
-    .garland-drop {
-      animation: sway 4s ease-in-out infinite alternate;
-      transform-origin: top center;
-    }
-    .garland-drop:nth-child(even) {
-      animation-delay: 1.5s;
-    }
-    @keyframes sway {
-      from { transform: rotate(-6deg); }
-      to { transform: rotate(6deg); }
-    }
+    .garland-drop { animation: sway 4s ease-in-out infinite alternate; transform-origin: top center; }
+    .garland-drop:nth-child(even) { animation-delay: 1.5s; }
+    @keyframes sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
 
-    /* Floating Gold, Marigold & Petal Particles */
-    #particles {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-    }
-    .particle {
-      position: absolute;
-      border-radius: 50%;
-      opacity: 0.45;
-      animation: floatUp linear infinite;
-    }
+    #particles { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+    .particle { position: absolute; border-radius: 50%; opacity: 0.45; animation: floatUp linear infinite; }
     @keyframes floatUp {
       0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
       15% { opacity: 0.55; }
@@ -88,428 +58,108 @@
       100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
     }
 
-    /* Step-by-step Fade Reveal Animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.9s ease, transform 0.9s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Entry Cover Screen */
     #entry-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
+      position: fixed; inset: 0; z-index: 100;
       background: linear-gradient(145deg, #cde3f0 0%, #fffdf8 50%, #f7ebd2 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      transition: opacity 0.9s ease, visibility 0.9s ease;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      padding: 24px; transition: opacity 0.7s ease, visibility 0.7s ease;
     }
-    #entry-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
-    }
+    #entry-screen.hidden { opacity: 0; visibility: hidden; }
     .entry-card {
-      background: rgba(255, 253, 248, 0.94);
-      border: 2px solid var(--gold);
-      border-radius: 24px;
-      padding: 42px 28px;
-      max-width: 420px;
-      width: 100%;
+      background: rgba(255, 253, 248, 0.96);
+      border: 2px solid var(--gold); border-radius: 24px;
+      padding: 40px 26px; max-width: 420px; width: 100%;
       box-shadow: 0 22px 55px rgba(31, 77, 104, 0.16);
-      position: relative;
     }
-    .entry-emblem {
-      font-size: 2.1rem;
-      color: var(--gold);
-      margin-bottom: 10px;
-      letter-spacing: 6px;
-    }
-    .entry-title {
-      font-family: 'Great Vibes', cursive;
-      font-size: 2.8rem;
-      color: var(--deep-blue);
-      margin-bottom: 6px;
-      line-height: 1.2;
-    }
-    .entry-sub {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.2rem;
-      color: var(--text-muted);
-      margin-bottom: 26px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
+    .entry-emblem { font-size: 2rem; color: var(--gold); margin-bottom: 10px; letter-spacing: 6px; }
+    .entry-title { font-family: 'Great Vibes', cursive; font-size: 2.8rem; color: var(--deep-blue); line-height: 1.2; }
+    .entry-sub { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--text-muted); margin-bottom: 24px; letter-spacing: 2px; text-transform: uppercase; }
     .open-btn {
       background: linear-gradient(135deg, var(--sky-blue), var(--deep-blue));
-      color: #fff;
-      border: 1.5px solid var(--gold-light);
-      padding: 14px 36px;
-      border-radius: 50px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      letter-spacing: 1px;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(31, 77, 104, 0.3);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .open-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(31, 77, 104, 0.38);
+      color: #fff; border: 1.5px solid var(--gold-light); padding: 14px 36px;
+      border-radius: 50px; font-size: 0.95rem; font-weight: 500; cursor: pointer;
     }
 
-    /* Main Content */
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 48px 20px 96px;
-      position: relative;
-      z-index: 2;
-      text-align: center;
-    }
+    .container { max-width: 960px; margin: 0 auto; padding: 44px 20px 100px; position: relative; z-index: 2; text-align: center; }
 
-    /* Music Button at BOTTOM-RIGHT */
     .audio-toggle {
-      position: fixed;
-      bottom: 22px;
-      right: 18px;
-      z-index: 60;
-      background: var(--ivory);
-      border: 2px solid var(--gold);
-      color: var(--deep-blue);
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(31, 77, 104, 0.22);
-      font-size: 1.25rem;
+      position: fixed; bottom: 22px; right: 18px; z-index: 60;
+      background: var(--ivory); border: 2px solid var(--gold); color: var(--deep-blue);
+      width: 50px; height: 50px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 0 6px 18px rgba(31, 77, 104, 0.25); font-size: 1.3rem;
     }
 
-    /* Hero / Header Card */
     .header-card {
-      background: rgba(255, 253, 248, 0.94);
-      border: 2px solid var(--gold);
-      border-radius: 26px;
-      padding: 40px 24px;
-      margin-bottom: 34px;
+      background: rgba(255, 253, 248, 0.95); border: 2px solid var(--gold);
+      border-radius: 26px; padding: 38px 22px; margin-bottom: 32px;
       box-shadow: 0 14px 38px rgba(31, 77, 104, 0.1);
-      position: relative;
     }
-    .cross-icon {
-      font-size: 2rem;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-    .dove-rings {
-      font-size: 1.5rem;
-      margin: 6px 0 14px;
-      color: var(--marigold);
-      letter-spacing: 6px;
-    }
-    .verse {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.2rem;
-      color: var(--deep-blue);
-      max-width: 560px;
-      margin: 0 auto 6px;
-    }
-    .verse-ref {
-      font-size: 0.85rem;
-      color: var(--gold);
-      font-weight: 600;
-      letter-spacing: 1px;
-      margin-bottom: 20px;
-    }
-    .intro-line {
-      font-size: 0.86rem;
-      text-transform: uppercase;
-      letter-spacing: 2.2px;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
-    .couple-names {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.7rem, 7.5vw, 4.2rem);
-      color: var(--deep-blue);
-      line-height: 1.25;
-      margin-bottom: 6px;
-    }
-    .amp {
-      color: var(--marigold);
-      font-size: clamp(2.1rem, 5.2vw, 3.2rem);
-      margin: 0 6px;
-    }
-    /* Clickable Engagement Ceremony Button */
+    .cross-icon { font-size: 2rem; color: var(--gold); margin-bottom: 6px; }
+    .dove-rings { font-size: 1.45rem; margin: 6px 0 12px; color: var(--marigold); letter-spacing: 6px; }
+    .verse { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.18rem; color: var(--deep-blue); max-width: 560px; margin: 0 auto 6px; }
+    .verse-ref { font-size: 0.85rem; color: var(--gold); font-weight: 600; letter-spacing: 1px; margin-bottom: 18px; }
+    .intro-line { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 10px; }
+    .couple-names { font-family: 'Great Vibes', cursive; font-size: clamp(2.6rem, 7.5vw, 4.1rem); color: var(--deep-blue); line-height: 1.25; }
+    .amp { color: var(--marigold); font-size: clamp(2rem, 5vw, 3.1rem); margin: 0 6px; }
+
     .event-badge-btn {
-      display: inline-block;
-      margin-top: 14px;
-      padding: 12px 34px;
-      border-radius: 50px;
+      display: inline-block; margin-top: 14px; padding: 12px 32px; border-radius: 50px;
       background: linear-gradient(135deg, var(--powder-blue), #edf6fb);
-      border: 2px solid var(--gold);
-      color: var(--deep-blue);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.38rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(31, 77, 104, 0.14);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .event-badge-btn:hover,
-    .event-badge-btn:active {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(31, 77, 104, 0.22);
+      border: 2px solid var(--gold); color: var(--deep-blue);
+      font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
     }
 
-    /* Section Headings */
-    .section-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.1rem;
-      color: var(--deep-blue);
-      margin: 42px 0 18px;
-      position: relative;
-      display: inline-block;
-    }
-    .section-title::after {
-      content: '';
-      display: block;
-      width: 65%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      margin: 6px auto 0;
-    }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: 2.05rem; color: var(--deep-blue); margin: 38px 0 16px; display: inline-block; }
+    .section-title::after { content: ''; display: block; width: 65%; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 6px auto 0; }
 
-    /* Small Centered Video Card */
-    .video-section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 26px;
-      scroll-margin-top: 40px;
-    }
-    .video-frame {
-      width: 260px;
-      max-width: 85vw;
-      background: var(--ivory);
-      border: 2.5px solid var(--gold);
-      border-radius: 18px;
-      padding: 8px;
-      box-shadow: 0 12px 30px rgba(31, 77, 104, 0.15);
-    }
-    #invitation-video {
-      width: 100%;
-      height: auto;
-      max-height: 360px;
-      border-radius: 12px;
-      background: #1a2833;
-      object-fit: contain;
-      object-position: top center;
-      display: block;
-    }
+    .video-section { display: flex; flex-direction: column; align-items: center; margin-bottom: 24px; scroll-margin-top: 32px; }
+    .video-frame { width: 260px; max-width: 85vw; background: var(--ivory); border: 2.5px solid var(--gold); border-radius: 18px; padding: 8px; }
+    #invitation-video { width: 100%; height: auto; max-height: 360px; border-radius: 12px; background: #1a2833; object-fit: contain; object-position: top center; display: block; }
 
-    /* Family Portraits Grid */
-    #families-section {
-      scroll-margin-top: 32px;
-    }
-    .family-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 24px;
-      margin-top: 12px;
-    }
-    .family-card {
-      background: var(--ivory);
-      border: 2px solid var(--gold);
-      border-radius: 18px;
-      padding: 12px 12px 18px;
-      box-shadow: 0 12px 28px rgba(31, 77, 104, 0.11);
-      transition: transform 0.3s ease;
-    }
-    .family-card:hover {
-      transform: translateY(-4px);
-    }
+    .family-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; margin-top: 10px; }
+    .family-card { background: var(--ivory); border: 2px solid var(--gold); border-radius: 18px; padding: 12px 12px 18px; }
     .photo-box {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      border-radius: 12px;
-      overflow: hidden;
+      width: 100%; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden;
       background: linear-gradient(135deg, var(--powder-blue), var(--warm-cream));
-      border: 1px solid var(--gold-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
+      border: 1px solid var(--gold-light); display: flex; align-items: center; justify-content: center;
     }
-    .photo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-    }
-    .photo-fallback {
-      padding: 16px;
-      text-align: center;
-      color: var(--deep-blue);
-      font-size: 0.85rem;
-      line-height: 1.5;
-    }
-    .photo-fallback strong {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--marigold);
-    }
-    .family-label {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--deep-blue);
-      margin-top: 12px;
-    }
-    .family-sub {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .photo-fallback { padding: 16px; text-align: center; color: var(--deep-blue); font-size: 0.85rem; line-height: 1.5; }
+    .photo-fallback a { display: inline-block; margin-top: 8px; color: var(--deep-blue); font-weight: 600; }
+    .family-label { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: var(--deep-blue); margin-top: 12px; }
+    .family-sub { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
 
-    /* Countdown */
-    .countdown-box {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-    .time-unit {
-      background: var(--ivory);
-      border: 1.5px solid var(--gold);
-      border-radius: 14px;
-      min-width: 78px;
-      padding: 14px 10px;
-      box-shadow: 0 6px 18px rgba(31, 77, 104, 0.09);
-    }
-    .time-val {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--deep-blue);
-      line-height: 1;
-    }
-    .time-lbl {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--marigold);
-      font-weight: 600;
-      margin-top: 4px;
-    }
+    .countdown-box { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
+    .time-unit { background: var(--ivory); border: 1.5px solid var(--gold); border-radius: 14px; min-width: 78px; padding: 14px 10px; }
+    .time-val { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--deep-blue); line-height: 1; }
+    .time-lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--marigold); font-weight: 600; margin-top: 4px; }
 
-    /* Venue Card */
-    .venue-card {
-      background: rgba(255, 253, 248, 0.95);
-      border: 2px solid var(--gold);
-      border-radius: 22px;
-      padding: 34px 24px;
-      margin-top: 12px;
-      box-shadow: 0 12px 32px rgba(31, 77, 104, 0.1);
-    }
-    .venue-date {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.7rem;
-      font-weight: 700;
-      color: var(--deep-blue);
-      margin-bottom: 6px;
-    }
-    .venue-place {
-      font-size: 1.05rem;
-      color: var(--text-dark);
-      margin-bottom: 24px;
-    }
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
-    .action-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 50px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .action-btn:hover {
-      transform: translateY(-2px);
-      opacity: 0.94;
-    }
-    .btn-primary {
-      background: var(--deep-blue);
-      color: #fff;
-      border: 1px solid var(--gold-light);
-    }
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), var(--marigold));
-      color: #fff;
-      border: none;
-    }
-    .btn-outline {
-      background: var(--ivory);
-      color: var(--deep-blue);
-      border: 1.5px solid var(--sky-blue);
-    }
+    .venue-card { background: rgba(255, 253, 248, 0.95); border: 2px solid var(--gold); border-radius: 22px; padding: 32px 22px; margin-top: 10px; }
+    .venue-date { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; color: var(--deep-blue); margin-bottom: 6px; }
+    .venue-place { font-size: 1.05rem; color: var(--text-dark); margin-bottom: 22px; }
+    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .action-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 50px; font-size: 0.88rem; font-weight: 500; text-decoration: none; cursor: pointer; }
+    .btn-primary { background: var(--deep-blue); color: #fff; border: 1px solid var(--gold-light); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--marigold)); color: #fff; border: none; }
+    .btn-outline { background: var(--ivory); color: var(--deep-blue); border: 1.5px solid var(--sky-blue); }
 
-    footer {
-      margin-top: 44px;
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.25rem;
-      color: var(--deep-blue);
-    }
+    footer { margin-top: 42px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.25rem; color: var(--deep-blue); }
   </style>
 </head>
 <body>
 
-  <!-- Background Song -->
-  <audio id="bg-music" loop preload="auto">
-    <source src="./Engagement.mp3" type="audio/mpeg" />
-  </audio>
+  <audio id="bg-music" loop preload="auto"></audio>
 
-  <!-- Hanging Floral Border -->
   <div class="floral-garland-top" aria-hidden="true">
-    <span class="garland-drop">🌼</span>
-    <span class="garland-drop">🌸</span>
-    <span class="garland-drop">✨</span>
-    <span class="garland-drop">🌼</span>
-    <span class="garland-drop">🌸</span>
-    <span class="garland-drop">✨</span>
+    <span class="garland-drop">🌼</span><span class="garland-drop">🌸</span><span class="garland-drop">✨</span>
+    <span class="garland-drop">🌼</span><span class="garland-drop">🌸</span><span class="garland-drop">✨</span>
   </div>
-
-  <!-- Floating Particles -->
   <div id="particles"></div>
 
-  <!-- Audio Toggle (Bottom Right) -->
   <button class="audio-toggle" id="audio-toggle" title="Toggle Music" aria-label="Toggle Music">🔇</button>
 
-  <!-- Entry Cover Screen -->
   <div id="entry-screen">
     <div class="entry-card">
       <div class="entry-emblem">🕊️ 💍 🕊️</div>
@@ -519,90 +169,61 @@
     </div>
   </div>
 
-  <!-- Main Page -->
   <main class="container">
-    <!-- Header -->
-    <section class="header-card reveal">
+    <section class="header-card">
       <div class="cross-icon">✝</div>
       <p class="verse">“The Lord has done great things for us, and we are filled with joy.”</p>
       <p class="verse-ref">Psalm 126:3</p>
       <div class="dove-rings" aria-hidden="true">🕊️ 💍 🕊️</div>
       <p class="intro-line">Together with our Families</p>
-      <h1 class="couple-names">
-        Naveen Johnson <span class="amp">&amp;</span> Preethi Vinitha
-      </h1>
+      <h1 class="couple-names">Naveen Johnson <span class="amp">&amp;</span> Preethi Vinitha</h1>
       <p class="intro-line" style="margin-top: 10px;">Joyfully invite you to celebrate their</p>
-      <button type="button" class="event-badge-btn" id="engagement-btn">
-        Engagement Ceremony
-      </button>
+      <button type="button" class="event-badge-btn" id="engagement-btn">Engagement Ceremony</button>
     </section>
 
-    <!-- Video Section -->
-    <section class="video-section reveal" id="video-section">
+    <section class="video-section" id="video-section">
       <h2 class="section-title">Video Invitation</h2>
       <div class="video-frame">
-        <video id="invitation-video" controls playsinline preload="metadata">
-          <source src="./engagement-video.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
+        <video id="invitation-video" controls playsinline preload="metadata"></video>
       </div>
     </section>
 
-    <!-- Family Portraits (Next Page after video ends) -->
-    <section class="reveal" id="families-section">
+    <section id="families-section">
       <h2 class="section-title">With Love, Our Families</h2>
       <div class="family-grid">
-        <!-- Father & Mother -->
         <div class="family-card">
           <div class="photo-box">
-            <img
-              src="./56711.png?v=20261227"
-              alt="Father and Mother"
-              loading="eager"
-              decoding="async"
-              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://media.githubusercontent.com/media/grace302059-boop/Invitation-engagement-/main/56711.png';}else{this.style.display='none';this.nextElementSibling.style.display='block';}"
-            />
-            <div class="photo-fallback" style="display:none;">
+            <img id="img-parents" alt="Father and Mother" loading="eager" />
+            <div class="photo-fallback" id="fb-parents" style="display:none;">
               <strong>56711.png</strong>
-              Check file in the same folder as <code>index.html</code>
+              Not found on GitHub Pages.<br/>
+              <a href="https://github.com/grace302059-boop/Invitation-engagement-/blob/main/56711.png" target="_blank" rel="noopener">Check file in repo</a>
             </div>
           </div>
           <div class="family-label">Father &amp; Mother</div>
           <div class="family-sub">Parents</div>
         </div>
 
-        <!-- Brother & Sister -->
         <div class="family-card">
           <div class="photo-box">
-            <img
-              src="./55829.jpg?v=20261227"
-              alt="Brother and Sister"
-              loading="eager"
-              decoding="async"
-              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://media.githubusercontent.com/media/grace302059-boop/Invitation-engagement-/main/55829.jpg';}else{this.style.display='none';this.nextElementSibling.style.display='block';}"
-            />
-            <div class="photo-fallback" style="display:none;">
+            <img id="img-siblings" alt="Brother and Sister" loading="eager" />
+            <div class="photo-fallback" id="fb-siblings" style="display:none;">
               <strong>55829.jpg</strong>
-              Check file in the same folder as <code>index.html</code>
+              Not found on GitHub Pages.<br/>
+              <a href="https://github.com/grace302059-boop/Invitation-engagement-/blob/main/55829.jpg" target="_blank" rel="noopener">Check file in repo</a>
             </div>
           </div>
           <div class="family-label">Brother &amp; Sister</div>
           <div class="family-sub">Family</div>
         </div>
 
-        <!-- Bride & Groom -->
         <div class="family-card">
           <div class="photo-box">
-            <img
-              src="./52190.jpg?v=20261227"
-              alt="Naveen Johnson and Preethi Vinitha"
-              loading="eager"
-              decoding="async"
-              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://media.githubusercontent.com/media/grace302059-boop/Invitation-engagement-/main/52190.jpg';}else{this.style.display='none';this.nextElementSibling.style.display='block';}"
-            />
-            <div class="photo-fallback" style="display:none;">
+            <img id="img-couple" alt="Naveen Johnson and Preethi Vinitha" loading="eager" />
+            <div class="photo-fallback" id="fb-couple" style="display:none;">
               <strong>52190.jpg</strong>
-              Check file in the same folder as <code>index.html</code>
+              Not found on GitHub Pages.<br/>
+              <a href="https://github.com/grace302059-boop/Invitation-engagement-/blob/main/52190.jpg" target="_blank" rel="noopener">Check file in repo</a>
             </div>
           </div>
           <div class="family-label">Naveen &amp; Preethi</div>
@@ -611,8 +232,7 @@
       </div>
     </section>
 
-    <!-- Countdown -->
-    <section class="reveal" id="countdown-section">
+    <section id="countdown-section">
       <h2 class="section-title">Counting Down to the Day</h2>
       <div class="countdown-box" id="countdown">
         <div class="time-unit"><div class="time-val" id="days">00</div><div class="time-lbl">Days</div></div>
@@ -622,41 +242,31 @@
       </div>
     </section>
 
-    <!-- Venue & Actions -->
-    <section class="reveal">
+    <section>
       <h2 class="section-title">When &amp; Where</h2>
       <div class="venue-card">
         <div class="venue-date">Saturday, 06 February 2027</div>
         <div class="venue-place">Thiruvizha Hall, Ambattur OT</div>
         <div class="btn-row">
-          <a class="action-btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Thiruvizha+Hall+Ambattur+OT" target="_blank" rel="noopener">
-            📍 Open in Google Maps
-          </a>
-          <button class="action-btn btn-gold" id="calendar-btn">
-            📅 Save to Calendar
-          </button>
-          <a class="action-btn btn-outline" href="https://wa.me/919893098690?text=We%20are%20delighted%20to%20join%20the%20Engagement%20of%20Naveen%20Johnson%20%26%20Preethi%20Vinitha%20on%2006%20February%202027%20at%20Thiruvizha%20Hall%2C%20Ambattur%20OT!" target="_blank" rel="noopener">
-            💬 RSVP on WhatsApp
-          </a>
+          <a class="action-btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Thiruvizha+Hall+Ambattur+OT" target="_blank" rel="noopener">📍 Open in Google Maps</a>
+          <button class="action-btn btn-gold" id="calendar-btn">📅 Save to Calendar</button>
+          <a class="action-btn btn-outline" href="https://wa.me/919893098690?text=We%20are%20delighted%20to%20join%20the%20Engagement%20of%20Naveen%20Johnson%20%26%20Preethi%20Vinitha%20on%2006%20February%202027%20at%20Thiruvizha%20Hall%2C%20Ambattur%20OT!" target="_blank" rel="noopener">💬 RSVP on WhatsApp</a>
         </div>
       </div>
     </section>
 
-    <footer class="reveal">
-      Your presence will make our special moment even more beautiful.
-    </footer>
+    <footer>Your presence will make our special moment even more beautiful.</footer>
   </main>
 
   <script>
-    // Floating Gold & Marigold Particles
+    // Particles
     const particlesEl = document.getElementById('particles');
     const colors = ['#c9a24b', '#e89b2d', '#4a90b8', '#e7cf8a'];
-    for (let i = 0; i < 24; i++) {
+    for (let i = 0; i < 22; i++) {
       const p = document.createElement('div');
       p.className = 'particle';
-      const size = Math.random() * 8 + 4;
-      p.style.width = size + 'px';
-      p.style.height = size + 'px';
+      const s = Math.random() * 8 + 4;
+      p.style.width = s + 'px'; p.style.height = s + 'px';
       p.style.left = Math.random() * 100 + 'vw';
       p.style.background = colors[i % colors.length];
       p.style.animationDuration = (Math.random() * 10 + 12) + 's';
@@ -664,120 +274,138 @@
       particlesEl.appendChild(p);
     }
 
-    // Background Song Control
-    const bgMusic = document.getElementById('bg-music');
-    const toggleBtn = document.getElementById('audio-toggle');
-    let isPlaying = false;
+    // Robust asset resolver (handles GitHub Pages subpaths & raw fallback)
+    const repoBase = 'https://cdn.jsdelivr.net/gh/grace302059-boop/Invitation-engagement-@main/';
+    const vTag = 'v=' + Date.now().toString().slice(-6);
 
-    function startMusic() {
+    function loadImgWithFallback(imgEl, fbEl, fileName) {
+      const candidates = [
+        './' + fileName + '?' + vTag,
+        repoBase + fileName
+      ];
+      let idx = 0;
+      function tryNext() {
+        if (idx >= candidates.length) {
+          imgEl.style.display = 'none';
+          fbEl.style.display = 'block';
+          return;
+        }
+        imgEl.src = candidates[idx++];
+      }
+      imgEl.onerror = tryNext;
+      tryNext();
+    }
+
+    loadImgWithFallback(document.getElementById('img-parents'), document.getElementById('fb-parents'), '56711.png');
+    loadImgWithFallback(document.getElementById('img-siblings'), document.getElementById('fb-siblings'), '55829.jpg');
+    loadImgWithFallback(document.getElementById('img-couple'), document.getElementById('fb-couple'), '52190.jpg');
+
+    // Audio & Video sync
+    const bgMusic = document.getElementById('bg-music');
+    const vid = document.getElementById('invitation-video');
+    const toggleBtn = document.getElementById('audio-toggle');
+    let musicEnabled = false;
+    let musicPausedByVideo = false;
+
+    // Try local Engagement.mp3 first, fallback to jsdelivr
+    bgMusic.src = './engagement.mp3?' + vTag;
+    bgMusic.addEventListener('error', () => {
+      if (!bgMusic.dataset.fb) {
+        bgMusic.dataset.fb = '1';
+        bgMusic.src = repoBase + 'Engagement.mp3';
+        bgMusic.load();
+      }
+    }, { once: true });
+
+    vid.src = './engagement-video.mp4?' + vTag;
+    vid.addEventListener('error', () => {
+      if (!vid.dataset.fb) {
+        vid.dataset.fb = '1';
+        vid.src = repoBase + 'engagement-video.mp4';
+        vid.load();
+      }
+    }, { once: true });
+
+    function playMusic() {
+      musicEnabled = true;
       bgMusic.play().then(() => {
-        isPlaying = true;
         toggleBtn.textContent = '🔊';
       }).catch(() => {
-        isPlaying = false;
         toggleBtn.textContent = '🔇';
       });
     }
 
-    function stopMusic() {
+    function pauseMusic() {
       bgMusic.pause();
-      isPlaying = false;
       toggleBtn.textContent = '🔇';
     }
 
     toggleBtn.addEventListener('click', () => {
-      if (isPlaying) stopMusic();
-      else startMusic();
+      if (!bgMusic.paused) {
+        musicEnabled = false;
+        pauseMusic();
+      } else {
+        playMusic();
+      }
     });
 
-    // Entry Screen + Reveal on Open
-    const revealEls = document.querySelectorAll('.reveal');
-    function showReveals() {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      }, { threshold: 0.1 });
-      revealEls.forEach((el) => observer.observe(el));
-    }
-
+    // First click opens & immediately starts music
     document.getElementById('open-btn').addEventListener('click', () => {
       document.getElementById('entry-screen').classList.add('hidden');
-      startMusic();
-      showReveals();
-      revealEls[0].classList.add('visible');
+      playMusic();
     });
 
-    // Engagement Ceremony Button -> Scroll to Video & Auto-play
-    const vid = document.getElementById('invitation-video');
-    const videoSection = document.getElementById('video-section');
-    const familiesSection = document.getElementById('families-section');
-
+    // Engagement Ceremony click -> scroll to video & auto-play
     document.getElementById('engagement-btn').addEventListener('click', () => {
-      videoSection.classList.add('visible');
-      videoSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      if (isPlaying) stopMusic();
+      document.getElementById('video-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (!bgMusic.paused) {
+        musicPausedByVideo = true;
+        pauseMusic();
+      }
+      vid.muted = false;
       vid.play().catch(() => {});
     });
 
-    // Pause background song when video plays
+    // When video starts / has audio -> pause background music
     vid.addEventListener('play', () => {
-      if (isPlaying) stopMusic();
+      if (!bgMusic.paused) {
+        musicPausedByVideo = true;
+        pauseMusic();
+      }
     });
 
-    // When video finishes -> Automatically go to Next Page (Families section)
+    // When video finishes -> auto-play music & scroll to next section
     vid.addEventListener('ended', () => {
-      familiesSection.classList.add('visible');
-      familiesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (musicEnabled || musicPausedByVideo) {
+        musicPausedByVideo = false;
+        playMusic();
+      }
+      document.getElementById('families-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    // Countdown Timer to Saturday, 06 February 2027
+    // Countdown
     const targetDate = new Date('2027-02-06T10:00:00+05:30').getTime();
     function updateCountdown() {
-      const now = new Date().getTime();
-      const diff = targetDate - now;
-      if (diff <= 0) {
-        document.getElementById('days').textContent = '00';
-        document.getElementById('hours').textContent = '00';
-        document.getElementById('minutes').textContent = '00';
-        document.getElementById('seconds').textContent = '00';
-        return;
-      }
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const s = Math.floor((diff % (1000 * 60)) / 1000);
-      document.getElementById('days').textContent = String(d).padStart(2, '0');
-      document.getElementById('hours').textContent = String(h).padStart(2, '0');
-      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
-      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+      const diff = Math.max(0, targetDate - Date.now());
+      document.getElementById('days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Download .ics Calendar Event
+    // Calendar .ics
     document.getElementById('calendar-btn').addEventListener('click', () => {
       const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Naveen & Preethi//Engagement Invitation//EN',
-        'BEGIN:VEVENT',
-        'DTSTART:20270206T043000Z',
-        'DTEND:20270206T083000Z',
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Naveen & Preethi//Engagement//EN',
+        'BEGIN:VEVENT', 'DTSTART:20270206T043000Z', 'DTEND:20270206T083000Z',
         'SUMMARY:Engagement of Naveen Johnson & Preethi Vinitha',
         'LOCATION:Thiruvizha Hall, Ambattur OT',
-        'DESCRIPTION:Join us to celebrate the engagement of Naveen Johnson & Preethi Vinitha.',
-        'END:VEVENT',
-        'END:VCALENDAR'
+        'END:VEVENT', 'END:VCALENDAR'
       ].join('\r\n');
-      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Naveen-Preethi-Engagement.ics';
-      a.click();
+      const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      const a = document.createElement('a'); a.href = url; a.download = 'Naveen-Preethi-Engagement.ics'; a.click();
       URL.revokeObjectURL(url);
     });
   </script>
