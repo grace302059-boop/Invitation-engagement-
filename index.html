@@ -32,16 +32,37 @@
     .particle{position:absolute;border-radius:50%;opacity:0;animation:floatUp linear infinite}
     @keyframes floatUp{15%,85%{opacity:.5}0%{transform:translateY(105vh)}100%{transform:translateY(-10vh) rotate(360deg);opacity:0}}
 
-    .entry{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:22px;text-align:center;background:radial-gradient(circle at 50% 30%,#fff 0%,#e5f1f7 48%,#f7ebd2 100%);transition:opacity .7s,visibility .7s}
+    /* Front / Entry Page with 58551.png */
+    .entry{
+      position:fixed;inset:0;z-index:100;
+      display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+      padding:36px 22px 48px;text-align:center;
+      background:
+        linear-gradient(180deg,rgba(20,16,12,.14) 0%,rgba(20,16,12,.25) 55%,rgba(20,16,12,.72) 100%),
+        url('./58551.png?v=20261227-front') center/cover no-repeat;
+      transition:opacity .7s,visibility .7s;
+    }
     .entry.hidden{opacity:0;visibility:hidden}
-    .entry-card{width:min(440px,100%);padding:42px 26px;border:1px solid var(--gold);outline:1px solid #c9a24b55;outline-offset:7px;border-radius:28px;background:#fffdf8f2;box-shadow:var(--shadow);animation:rise .9s both}
+    .entry-overlay{
+      width:min(420px,100%);
+      padding:22px 24px 26px;
+      border:1px solid rgba(231,207,138,.78);
+      border-radius:26px;
+      background:rgba(255,253,248,.16);
+      backdrop-filter:blur(6px);
+      box-shadow:0 20px 50px rgba(0,0,0,.35);
+      animation:rise .9s both;
+    }
     @keyframes rise{from{opacity:0;transform:translateY(25px) scale(.97)}to{opacity:1;transform:none}}
-    .entry-symbol{font-size:2.1rem;letter-spacing:8px;color:var(--gold);margin-bottom:12px}
+    .entry-sub{
+      font-family:"Cormorant Garamond",serif;
+      letter-spacing:3px;text-transform:uppercase;
+      color:#fffdf8;font-weight:600;margin-bottom:16px;
+      text-shadow:0 2px 10px rgba(0,0,0,.55);
+    }
     .script{font-family:"Great Vibes",cursive;color:var(--blue);font-weight:400}
-    .entry-title{font-size:3.25rem;line-height:1.1}
-    .entry-sub{font-family:"Cormorant Garamond",serif;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin:10px 0 26px}
 
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:50px;padding:13px 22px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:50px;padding:13px 26px;text-decoration:none;transition:transform .25s,box-shadow .25s}
     .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px #1f4d6830}
     .btn-blue{color:white;background:linear-gradient(135deg,var(--blue2),var(--blue));border:1px solid var(--gold2)}
     .btn-gold{color:white;background:linear-gradient(135deg,var(--gold),var(--marigold))}
@@ -64,44 +85,24 @@
     /* Heart-Shaped Scratch Card with Engagement Ceremony Button */
     .scratch-wrap{width:min(270px,82vw);margin:18px auto 0;text-align:center}
     .heart-scratch-box{
-      position:relative;
-      width:100%;
-      aspect-ratio:1 / 0.94;
-      display:grid;
-      place-items:center;
+      position:relative;width:100%;aspect-ratio:1 / 0.94;
+      display:grid;place-items:center;
       filter:drop-shadow(0 12px 24px rgba(31,77,104,.2));
     }
     .heart-clip{
-      position:relative;
-      width:100%;
-      height:100%;
+      position:relative;width:100%;height:100%;
       clip-path:path("M 135 245 C 135 245 18 168 18 86 C 18 42 52 14 90 14 C 114 14 128 28 135 45 C 142 28 156 14 180 14 C 218 14 252 42 252 86 C 252 168 135 245 135 245 Z");
       background:linear-gradient(155deg,#fff9ea,#f1dca6);
-      display:grid;
-      place-items:center;
+      display:grid;place-items:center;
     }
     .event-pill{
-      padding:12px 20px;
-      border-radius:50px;
+      padding:12px 20px;border-radius:50px;
       background:linear-gradient(135deg,#f6e2b3,#c9a24b);
-      border:1.5px solid #9d7624;
-      color:#1f3848;
-      font:700 0.96rem "Cormorant Garamond",serif;
-      letter-spacing:1.3px;
-      text-transform:uppercase;
-      box-shadow:0 8px 20px rgba(157,118,36,.28);
-      z-index:1;
-      transform:translateY(-10px);
+      border:1.5px solid #9d7624;color:#1f3848;
+      font:700 0.96rem "Cormorant Garamond",serif;letter-spacing:1.3px;text-transform:uppercase;
+      box-shadow:0 8px 20px rgba(157,118,36,.28);z-index:1;transform:translateY(-10px);
     }
-    #scratch-canvas{
-      position:absolute;
-      inset:0;
-      width:100%;
-      height:100%;
-      z-index:2;
-      touch-action:none;
-      transition:opacity .45s ease;
-    }
+    #scratch-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:none;transition:opacity .45s ease}
     #scratch-canvas.revealed{opacity:0;pointer-events:none}
     .scratch-status{margin-top:8px;font-size:.73rem;color:var(--muted)}
 
@@ -141,7 +142,7 @@
     .audio-toggle{position:fixed;right:18px;bottom:18px;z-index:60;width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);background:#fffdf8;color:var(--blue);font-size:1.3rem;box-shadow:0 8px 25px #1f4d6840}
 
     @media(max-width:700px){main{padding:48px 14px 80px}.hero{padding:35px 16px}.blessings{grid-template-columns:1fr}.section{margin-top:44px}.blessing{padding:20px 16px}.venue-date{font-size:1.55rem}}
-    @media(max-width:390px){.time{min-width:72px}.entry-title{font-size:2.8rem}}
+    @media(max-width:390px){.time{min-width:72px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
 </head>
@@ -152,11 +153,10 @@
   <audio id="bg-music" loop preload="auto"></audio>
   <button class="audio-toggle" id="audio-toggle" type="button" title="Toggle background music" aria-label="Toggle background music">🔇</button>
 
+  <!-- Front Page with 58551.png -->
   <div class="entry" id="entry-screen">
-    <div class="entry-card">
-      <div class="entry-symbol">🕊️ 💍 🕊️</div>
-      <div class="script entry-title">Naveen &amp; Preethi</div>
-      <div class="entry-sub">Engagement Ceremony</div>
+    <div class="entry-overlay">
+      <div class="entry-sub">Engagement Ceremony • 06 Feb 2027</div>
       <button class="btn btn-blue" id="open-btn" type="button">✨ Open Invitation</button>
     </div>
   </div>
@@ -260,7 +260,7 @@
       <footer>Your presence will make our special moment even more beautiful. ♡</footer>
     </div>
 
-    <!-- PAGE 2: Video Invitation (shown only after clicking Engagement Ceremony) -->
+    <!-- PAGE 2: Video Invitation -->
     <div class="page-view" id="page-video">
       <section class="panel video-page">
         <div class="page-top-bar">
@@ -281,7 +281,7 @@
   </main>
 
   <script>
-    const version = 'v=20261227-heart-scratch';
+    const version = 'v=20261227-front';
     const bgMusic = document.getElementById('bg-music');
     const video = document.getElementById('invitation-video');
     const audioButton = document.getElementById('audio-toggle');
