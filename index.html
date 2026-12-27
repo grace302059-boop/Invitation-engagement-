@@ -231,7 +231,7 @@
       margin: 6px auto 0;
     }
 
-    /* Compact Centered Video Card */
+    /* Small Centered Video Card */
     .video-section {
       display: flex;
       flex-direction: column;
@@ -239,18 +239,19 @@
       margin-bottom: 24px;
     }
     .video-frame {
-      width: 90%;
-      max-width: 340px;
+      width: 260px;
+      max-width: 85vw;
       background: var(--ivory);
       border: 2.5px solid var(--gold);
-      border-radius: 18px;
-      padding: 10px;
-      box-shadow: 0 14px 34px rgba(35, 83, 112, 0.14);
+      border-radius: 16px;
+      padding: 8px;
+      box-shadow: 0 12px 28px rgba(35, 83, 112, 0.14);
     }
     #invitation-video {
       width: 100%;
-      max-height: 520px;
-      border-radius: 12px;
+      height: auto;
+      max-height: 360px;
+      border-radius: 10px;
       background: #1a2833;
       object-fit: contain;
       object-position: top center;
@@ -421,6 +422,11 @@
 </head>
 <body>
 
+  <!-- Background Song (Place your MP3 file in the same folder) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="Wedding Bells.mp3" type="audio/mpeg" />
+  </audio>
+
   <!-- Floating Particles -->
   <div id="particles"></div>
 
@@ -561,46 +567,23 @@
       particlesEl.appendChild(p);
     }
 
-    // Soft Chime Background Music (Web Audio API - no external files needed)
-    let audioCtx = null;
-    let musicInterval = null;
-    let isPlaying = false;
+    // Background Song Control (MP3)
+    const bgMusic = document.getElementById('bg-music');
     const toggleBtn = document.getElementById('audio-toggle');
-    const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46];
-    let noteIdx = 0;
-
-    function playChime() {
-      if (!audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(notes[noteIdx % notes.length], audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 1.9);
-      noteIdx++;
-    }
+    let isPlaying = false;
 
     function startMusic() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      if (!musicInterval) {
-        playChime();
-        musicInterval = setInterval(playChime, 1600);
-      }
-      isPlaying = true;
-      toggleBtn.textContent = '🔊';
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        toggleBtn.textContent = '🔊';
+      }).catch(() => {
+        isPlaying = false;
+        toggleBtn.textContent = '🔇';
+      });
     }
 
     function stopMusic() {
-      if (musicInterval) {
-        clearInterval(musicInterval);
-        musicInterval = null;
-      }
+      bgMusic.pause();
       isPlaying = false;
       toggleBtn.textContent = '🔇';
     }
@@ -616,7 +599,7 @@
       startMusic();
     });
 
-    // Pause chime when video plays
+    // Pause song when video plays
     const vid = document.getElementById('invitation-video');
     vid.addEventListener('play', () => {
       if (isPlaying) stopMusic();
