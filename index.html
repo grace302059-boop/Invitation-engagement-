@@ -39,7 +39,7 @@
       padding:36px 22px 48px;text-align:center;
       background:
         linear-gradient(180deg,rgba(20,16,12,.14) 0%,rgba(20,16,12,.25) 55%,rgba(20,16,12,.72) 100%),
-        url('./58551.png?v=20261227-outro') center/cover no-repeat;
+        url('./58551.png?v=20261227-outro-stop') center/cover no-repeat;
       transition:opacity .7s,visibility .7s;
     }
     .entry.hidden{opacity:0;visibility:hidden}
@@ -202,7 +202,7 @@
         <div class="blessings">
           <article class="blessing" id="card-parents">
             <div class="blessing-photo-wrap">
-              <img src="./58548.png?v=20261227-outro" alt="Parents and Preethi" loading="eager" decoding="async" />
+              <img src="./58548.png?v=20261227-outro-stop" alt="Parents and Preethi" loading="eager" decoding="async" />
             </div>
             <div class="role">Parents</div>
             <h3>Father &amp; Mother</h3>
@@ -211,7 +211,7 @@
 
           <article class="blessing" id="card-siblings">
             <div class="blessing-photo-wrap">
-              <img src="./58549.png?v=20261227-outro" alt="Brother, Sister and Preethi" loading="eager" decoding="async" />
+              <img src="./58549.png?v=20261227-outro-stop" alt="Brother, Sister and Preethi" loading="eager" decoding="async" />
             </div>
             <div class="role">Family</div>
             <h3>Brother &amp; Sister</h3>
@@ -220,7 +220,7 @@
 
           <article class="blessing" id="card-family">
             <div class="blessing-photo-wrap">
-              <img src="./58550.png?v=20261227-outro" alt="Complete Family Portrait" loading="eager" decoding="async" />
+              <img src="./58550.png?v=20261227-outro-stop" alt="Complete Family Portrait" loading="eager" decoding="async" />
             </div>
             <div class="role">Family Story</div>
             <h3>Together as One</h3>
@@ -274,7 +274,7 @@
       </section>
     </div>
 
-    <!-- PAGE 3: Last Page (video_1.mp4 muted, bgMusic keeps playing) -->
+    <!-- PAGE 3: Last Page (video_1.mp4 muted, bgMusic stops when ended) -->
     <div class="page-view" id="page-outro">
       <section class="panel video-page">
         <div class="page-top-bar">
@@ -293,7 +293,7 @@
   </main>
 
   <script>
-    const version = 'v=20261227-outro';
+    const version = 'v=20261227-outro-stop';
     const bgMusic = document.getElementById('bg-music');
     const video = document.getElementById('invitation-video');
     const outroVideo = document.getElementById('outro-video');
@@ -423,7 +423,7 @@
       clearAutoTour();
       video.pause();
       showPage(pageOutro);
-      // Keep engagement.mp3 playing; play video_1.mp4 muted
+      // Keep engagement.mp3 playing while video_1.mp4 plays muted
       if (musicWanted) playBg();
       outroVideo.muted = true;
       outroVideo.volume = 0;
@@ -508,9 +508,10 @@
       startAutoTour();
     });
 
-    // When video_1.mp4 ends on Thank You frame, keep bgMusic playing
-    outroVideo.addEventListener('ended',()=>{
-      if(musicWanted) playBg();
+    // When video_1.mp4 ends on Thank You frame, stop bgMusic
+    outroVideo.addEventListener('ended', () => {
+      musicWanted = false;
+      pauseBg();
     });
 
     const targetDate=new Date('2027-02-06T10:00:00+05:30').getTime();
