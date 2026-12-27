@@ -74,7 +74,7 @@
       border-radius: 50px; font-size: 0.95rem; font-weight: 500; cursor: pointer;
     }
 
-    .container { max-width: 980px; margin: 0 auto; padding: 44px 18px 100px; position: relative; z-index: 2; text-align: center; }
+    .container { max-width: 960px; margin: 0 auto; padding: 44px 18px 100px; position: relative; z-index: 2; text-align: center; }
 
     .audio-toggle {
       position: fixed; bottom: 22px; right: 18px; z-index: 60;
@@ -112,124 +112,43 @@
     .video-frame { width: 270px; max-width: 88vw; background: var(--ivory); border: 2.5px solid var(--gold); border-radius: 18px; padding: 8px; }
     #invitation-video { width: 100%; max-height: 360px; border-radius: 12px; background: #1a2833; object-fit: contain; object-position: top center; display: block; }
 
-    /* Family Photo Gallery */
-    #gallery-section { scroll-margin-top: 28px; }
-    .gallery-shell {
-      background: rgba(255, 253, 248, 0.92);
-      border: 2px solid var(--gold);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 14px 36px rgba(31, 77, 104, 0.11);
-    }
-    .gallery-grid {
+    /* Blessings & Family Notes (replaces photo cards) */
+    #blessings-section { scroll-margin-top: 28px; }
+    .blessings-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 20px;
     }
-    .gallery-tile {
-      background: var(--ivory);
-      border: 1.5px solid var(--gold-light);
-      border-radius: 16px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .gallery-tile:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 28px rgba(31, 77, 104, 0.16);
-    }
-    .gallery-media {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      background: var(--powder-blue);
+    .blessing-card {
+      background: rgba(255, 253, 248, 0.96);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 26px 20px;
+      box-shadow: 0 12px 28px rgba(31, 77, 104, 0.1);
       display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .gallery-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-    }
-    .gallery-caption {
-      padding: 11px 14px;
-      background: var(--warm-cream);
-      border-top: 1px solid var(--gold-light);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      text-align: left;
-    }
-    .gallery-caption strong {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.22rem;
-      color: var(--deep-blue);
-      display: block;
-      line-height: 1.1;
-    }
-    .gallery-caption span { font-size: 0.76rem; color: var(--text-muted); }
-    .zoom-pill {
-      font-size: 0.72rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--powder-blue);
-      color: var(--deep-blue);
-      border: 1px solid var(--gold);
-      white-space: nowrap;
-    }
-    .photo-fallback {
-      padding: 16px;
-      text-align: center;
-      color: var(--deep-blue);
-      font-size: 0.82rem;
-      line-height: 1.45;
-    }
-    .gallery-strip {
-      margin-top: 14px;
-      display: flex;
-      justify-content: center;
+      flex-direction: column;
       gap: 10px;
-      flex-wrap: wrap;
     }
-    .strip-btn {
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--gold);
-      background: var(--ivory);
+    .blessing-icon { font-size: 1.8rem; }
+    .blessing-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
       color: var(--deep-blue);
+    }
+    .blessing-role {
       font-size: 0.78rem;
-      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--marigold);
+      font-weight: 600;
     }
-    .strip-btn.active {
-      background: var(--deep-blue);
-      color: #fff;
-    }
-
-    /* Lightbox Modal */
-    #lightbox {
-      position: fixed; inset: 0; z-index: 200;
-      background: rgba(16, 31, 43, 0.9);
-      display: none; align-items: center; justify-content: center; padding: 20px;
-    }
-    #lightbox.open { display: flex; }
-    .lightbox-box {
-      max-width: 680px; width: 100%;
-      background: var(--ivory); border: 2px solid var(--gold);
-      border-radius: 20px; padding: 14px; text-align: center;
-    }
-    .lightbox-box img {
-      width: 100%; max-height: 70vh; object-fit: contain;
-      border-radius: 12px; background: #14222c;
-    }
-    .lightbox-meta { margin-top: 10px; font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--deep-blue); font-weight: 700; }
-    .lightbox-controls { margin-top: 10px; display: flex; justify-content: center; gap: 12px; }
-    .lb-btn {
-      padding: 9px 18px; border-radius: 999px; border: 1.5px solid var(--gold);
-      background: var(--powder-blue); color: var(--deep-blue); font-weight: 600; cursor: pointer;
+    .blessing-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-dark);
+      line-height: 1.5;
     }
 
     .countdown-box { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
@@ -289,12 +208,30 @@
       </div>
     </section>
 
-    <!-- Family Photo Gallery -->
-    <section id="gallery-section">
-      <h2 class="section-title">Family Photo Gallery</h2>
-      <div class="gallery-shell">
-        <div class="gallery-grid" id="gallery-grid"></div>
-        <div class="gallery-strip" id="gallery-strip"></div>
+    <!-- Blessings & Family Notes -->
+    <section id="blessings-section">
+      <h2 class="section-title">Blessings &amp; Family Notes</h2>
+      <div class="blessings-grid">
+        <article class="blessing-card">
+          <div class="blessing-icon">🙏</div>
+          <div class="blessing-role">Parents</div>
+          <div class="blessing-title">Father &amp; Mother</div>
+          <p class="blessing-quote">“May God’s grace guide your home with wisdom, peace, and lifelong devotion.”</p>
+        </article>
+
+        <article class="blessing-card">
+          <div class="blessing-icon">💐</div>
+          <div class="blessing-role">Family</div>
+          <div class="blessing-title">Brother &amp; Sister</div>
+          <p class="blessing-quote">“Wishing you endless laughter, shared dreams, and joyful milestones ahead.”</p>
+        </article>
+
+        <article class="blessing-card">
+          <div class="blessing-icon">💍</div>
+          <div class="blessing-role">Bride &amp; Groom</div>
+          <div class="blessing-title">Naveen &amp; Preethi</div>
+          <p class="blessing-quote">“Grateful for every prayer and presence as we begin this new chapter together.”</p>
+        </article>
       </div>
     </section>
 
@@ -324,19 +261,6 @@
     <footer>Your presence will make our special moment even more beautiful.</footer>
   </main>
 
-  <!-- Lightbox Preview -->
-  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo Preview">
-    <div class="lightbox-box">
-      <img id="lb-img" alt="Gallery Preview" />
-      <div class="lightbox-meta" id="lb-title"></div>
-      <div class="lightbox-controls">
-        <button type="button" class="lb-btn" id="lb-prev">← Prev</button>
-        <button type="button" class="lb-btn" id="lb-close">Close ✕</button>
-        <button type="button" class="lb-btn" id="lb-next">Next →</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     const particlesEl = document.getElementById('particles');
     const colors = ['#c9a24b', '#e89b2d', '#4a90b8', '#e7cf8a'];
@@ -352,71 +276,7 @@
       particlesEl.appendChild(p);
     }
 
-    const v = 'v=20261227-gallery';
-    const galleryItems = [
-      { file: '56711.png', title: 'Father & Mother', sub: 'Parents' },
-      { file: '55829.jpg', title: 'Brother & Sister', sub: 'Family' },
-      { file: '52190.jpg', title: 'Naveen & Preethi', sub: 'Bride & Groom' }
-    ];
-
-    const galleryGrid = document.getElementById('gallery-grid');
-    const galleryStrip = document.getElementById('gallery-strip');
-    let currentIndex = 0;
-
-    function syncStrip() {
-      galleryStrip.querySelectorAll('.strip-btn').forEach((btn, i) => {
-        btn.classList.toggle('active', i === currentIndex);
-      });
-    }
-
-    galleryItems.forEach((item, idx) => {
-      const tile = document.createElement('article');
-      tile.className = 'gallery-tile';
-      tile.innerHTML = `
-        <div class="gallery-media">
-          <img src="./${item.file}?${v}" alt="${item.title}" loading="eager" decoding="async" />
-          <div class="photo-fallback" style="display:none;"><strong>${item.file}</strong><br/>Check repo root</div>
-        </div>
-        <div class="gallery-caption">
-          <div>
-            <strong>${item.title}</strong>
-            <span>${item.sub}</span>
-          </div>
-          <span class="zoom-pill">View</span>
-        </div>
-      `;
-      const img = tile.querySelector('img');
-      const fb = tile.querySelector('.photo-fallback');
-      img.addEventListener('error', () => { img.style.display = 'none'; fb.style.display = 'block'; });
-      tile.addEventListener('click', () => openLightbox(idx));
-      galleryGrid.appendChild(tile);
-
-      const chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'strip-btn' + (idx === 0 ? ' active' : '');
-      chip.textContent = `${idx + 1}. ${item.title}`;
-      chip.addEventListener('click', () => openLightbox(idx));
-      galleryStrip.appendChild(chip);
-    });
-
-    const lightbox = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lb-img');
-    const lbTitle = document.getElementById('lb-title');
-
-    function openLightbox(idx) {
-      currentIndex = (idx + galleryItems.length) % galleryItems.length;
-      const item = galleryItems[currentIndex];
-      lbImg.src = `./${item.file}?${v}`;
-      lbTitle.textContent = `${item.title} — ${item.sub}`;
-      syncStrip();
-      lightbox.classList.add('open');
-    }
-
-    document.getElementById('lb-prev').addEventListener('click', () => openLightbox(currentIndex - 1));
-    document.getElementById('lb-next').addEventListener('click', () => openLightbox(currentIndex + 1));
-    document.getElementById('lb-close').addEventListener('click', () => lightbox.classList.remove('open'));
-    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
-
+    const v = 'v=20261227-blessings';
     const bgMusic = document.getElementById('bg-music');
     const vid = document.getElementById('invitation-video');
     const toggleBtn = document.getElementById('audio-toggle');
@@ -462,7 +322,7 @@
         pausedForVideo = false;
         playBg();
       }
-      document.getElementById('gallery-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('blessings-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     const targetDate = new Date('2027-02-06T10:00:00+05:30').getTime();
