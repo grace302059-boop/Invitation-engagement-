@@ -1,678 +1,674 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Naveen Johnson & Preethi Vinitha | Engagement Invitation</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cinzel, Great Vibes, and Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <!-- Tone.js for gentle synthesized background chimes/music (no external URLs needed) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-    <!-- Font Awesome for elegant icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engagement Invitation | Naveen Johnson & Preethi Vinitha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-blue: #4a90b8;
+      --powder-blue: #dcecf5;
+      --deep-blue: #235370;
+      --ivory: #fffdf8;
+      --warm-cream: #fbf5e9;
+      --gold: #c9a24b;
+      --gold-light: #e7cf8a;
+      --marigold: #e89b2d;
+      --text-dark: #2c3e4c;
+      --text-muted: #5b6d7a;
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        sky: {
-                            light: '#e3f2fd',
-                            powder: '#64b5f6',
-                            soft: '#4a90c2',
-                            deep: '#2c5e8a',
-                        },
-                        ivory: {
-                            crisp: '#fcfaf2',
-                            cream: '#f5eedc',
-                            warm: '#fdfbf7',
-                        },
-                        gold: {
-                            antique: '#d4af37',
-                            muted: '#c5a059',
-                            light: '#f3e5ab',
-                        },
-                        marigold: {
-                            soft: '#ffb74d',
-                            warm: '#f59e0b',
-                        },
-                        ink: '#1f364d',
-                    },
-                    fontFamily: {
-                        serif: ['Cinzel', 'serif'],
-                        script: ['Great Vibes', 'cursive'],
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-    <style>
-        /* Serene Traditional Background inspired by 56711.png */
-        body {
-            background: radial-gradient(circle at top, #fdfbf7 0%, #f5eedc 50%, #e3f2fd 100%);
-            color: #1f364d;
-            overflow-x: hidden;
-        }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(160deg, var(--powder-blue) 0%, var(--ivory) 40%, var(--warm-cream) 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
 
-        .gold-blue-gradient-text {
-            background: linear-gradient(135deg, #2c5e8a 0%, #c5a059 50%, #2c5e8a 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
+    /* Floating Gold & Marigold Particles */
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.45;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.5; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
 
-        .gold-heading-text {
-            background: linear-gradient(135deg, #c5a059 0%, #d4af37 50%, #9e7b2e 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
+    /* Entry Cover Screen */
+    #entry-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: linear-gradient(145deg, #d2e6f2 0%, #fffdf8 50%, #f7ebd2 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+    #entry-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .entry-card {
+      background: rgba(255, 253, 248, 0.9);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 40px 30px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(35, 83, 112, 0.14);
+    }
+    .entry-cross {
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .entry-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.6rem;
+      color: var(--deep-blue);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+    .entry-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .open-btn {
+      background: linear-gradient(135deg, var(--sky-blue), var(--deep-blue));
+      color: #fff;
+      border: 1.5px solid var(--gold-light);
+      padding: 14px 34px;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(35, 83, 112, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .open-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(35, 83, 112, 0.35);
+    }
 
-        .gold-border-glow {
-            border: 1.5px solid #d4af37;
-            box-shadow: 0 8px 24px rgba(197, 160, 89, 0.22), inset 0 0 10px rgba(212, 175, 55, 0.08);
-            transition: all 0.4s ease;
-        }
+    /* Main Content */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 70px;
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
 
-        .gold-border-glow:hover {
-            border-color: #c5a059;
-            box-shadow: 0 12px 32px rgba(74, 144, 194, 0.28), inset 0 0 14px rgba(212, 175, 55, 0.14);
-            transform: translateY(-3px);
-        }
+    .audio-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+      background: var(--ivory);
+      border: 1.5px solid var(--gold);
+      color: var(--deep-blue);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      font-size: 1.1rem;
+    }
 
-        .serene-card {
-            background: linear-gradient(160deg, rgba(252, 250, 242, 0.92) 0%, rgba(245, 238, 220, 0.85) 100%);
-            border: 1px solid rgba(212, 175, 55, 0.55);
-            backdrop-filter: blur(10px);
-        }
+    .header-card {
+      background: rgba(255, 253, 248, 0.92);
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 36px 24px;
+      margin-bottom: 32px;
+      box-shadow: 0 12px 35px rgba(35, 83, 112, 0.08);
+    }
+    .cross-icon {
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .verse {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.18rem;
+      color: var(--deep-blue);
+      max-width: 560px;
+      margin: 0 auto 6px;
+    }
+    .verse-ref {
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 22px;
+    }
+    .intro-line {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .couple-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.6rem, 7vw, 4rem);
+      color: var(--deep-blue);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .amp {
+      color: var(--marigold);
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin: 0 6px;
+    }
+    .event-badge {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 8px 28px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--powder-blue), #edf6fb);
+      border: 1.5px solid var(--gold);
+      color: var(--deep-blue);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
 
-        /* Floating Gold & Marigold Particles Canvas */
-        #particles-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
+    /* Section Headings */
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--deep-blue);
+      margin: 40px 0 18px;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 6px auto 0;
+    }
 
-        /* Smooth Fade-In on Scroll */
-        .reveal {
-            opacity: 0;
-            transform: translateY(28px);
-            transition: opacity 0.9s ease-out, transform 0.9s ease-out;
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    /* Compact Centered Video Card */
+    .video-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .video-frame {
+      width: 90%;
+      max-width: 340px;
+      background: var(--ivory);
+      border: 2.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: 0 14px 34px rgba(35, 83, 112, 0.14);
+    }
+    #invitation-video {
+      width: 100%;
+      max-height: 520px;
+      border-radius: 12px;
+      background: #1a2833;
+      object-fit: contain;
+      object-position: top center;
+      display: block;
+    }
 
-        /* Entry Overlay Transition */
-        #entry-screen {
-            transition: opacity 1s ease, visibility 1s ease;
-        }
-        #entry-screen.hidden-overlay {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
+    /* Family Portraits Grid */
+    .family-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 12px;
+    }
+    .family-card {
+      background: var(--ivory);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 12px 12px 18px;
+      box-shadow: 0 10px 26px rgba(35, 83, 112, 0.1);
+      transition: transform 0.3s ease;
+    }
+    .family-card:hover {
+      transform: translateY(-4px);
+    }
+    .photo-box {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--powder-blue), var(--warm-cream));
+      border: 1px solid var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .photo-fallback {
+      padding: 16px;
+      text-align: center;
+      color: var(--deep-blue);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    .photo-fallback strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--marigold);
+    }
+    .family-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--deep-blue);
+      margin-top: 12px;
+    }
+    .family-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
 
-        /* Gentle Pulse animation for the Open Invitation button */
-        @keyframes serenePulse {
-            0%, 100% { box-shadow: 0 4px 18px rgba(74, 144, 194, 0.35); }
-            50% { box-shadow: 0 6px 32px rgba(212, 175, 55, 0.55); }
-        }
-        .btn-pulse {
-            animation: serenePulse 2.8s infinite;
-        }
+    /* Countdown */
+    .countdown-box {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .time-unit {
+      background: var(--ivory);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      min-width: 78px;
+      padding: 14px 10px;
+      box-shadow: 0 6px 18px rgba(35, 83, 112, 0.08);
+    }
+    .time-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--deep-blue);
+      line-height: 1;
+    }
+    .time-lbl {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--marigold);
+      font-weight: 600;
+      margin-top: 4px;
+    }
 
-        /* Ornate Divider */
-        .ornate-divider {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-        }
-        .ornate-divider::before,
-        .ornate-divider::after {
-            content: "";
-            height: 1.5px;
-            width: 64px;
-            background: linear-gradient(90deg, transparent, #d4af37, transparent);
-        }
+    /* Venue Card */
+    .venue-card {
+      background: rgba(255, 253, 248, 0.94);
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 32px 24px;
+      margin-top: 12px;
+      box-shadow: 0 12px 30px rgba(35, 83, 112, 0.09);
+    }
+    .venue-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--deep-blue);
+      margin-bottom: 6px;
+    }
+    .venue-place {
+      font-size: 1.05rem;
+      color: var(--text-dark);
+      margin-bottom: 22px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .action-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.94;
+    }
+    .btn-primary {
+      background: var(--deep-blue);
+      color: #fff;
+      border: 1px solid var(--gold-light);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--marigold));
+      color: #fff;
+      border: none;
+    }
+    .btn-outline {
+      background: var(--ivory);
+      color: var(--deep-blue);
+      border: 1.5px solid var(--sky-blue);
+    }
 
-        /* Subtle Top Marigold Accent Border */
-        .marigold-accent-bar {
-            height: 4px;
-            background: linear-gradient(90deg, #4a90c2 0%, #d4af37 35%, #ffb74d 50%, #d4af37 65%, #4a90c2 100%);
-        }
-    </style>
+    footer {
+      margin-top: 44px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--deep-blue);
+    }
+  </style>
 </head>
-<body class="font-sans antialiased selection:bg-sky-powder selection:text-white">
+<body>
 
-    <!-- Top Decorative Accent Bar -->
-    <div class="fixed top-0 left-0 right-0 z-50 marigold-accent-bar"></div>
+  <!-- Floating Particles -->
+  <div id="particles"></div>
 
-    <!-- Floating Gold & Marigold Particles Canvas -->
-    <canvas id="particles-canvas"></canvas>
+  <!-- Audio Toggle -->
+  <button class="audio-toggle" id="audio-toggle" title="Toggle Music" aria-label="Toggle Music">🔇</button>
 
-    <!-- Custom Message Toast (Replaces alert()) -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-sky-deep border border-gold-antique text-ivory-crisp px-6 py-3 rounded-full shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 text-sm font-medium flex items-center gap-2">
-        <i class="fa-solid fa-check-circle text-marigold-soft"></i>
-        <span id="toast-text">Notification</span>
+  <!-- Entry Cover Screen -->
+  <div id="entry-screen">
+    <div class="entry-card">
+      <div class="entry-cross">✝</div>
+      <div class="entry-title">Naveen &amp; Preethi</div>
+      <div class="entry-sub">Engagement Invitation</div>
+      <button class="open-btn" id="open-btn">Tap to Open Invitation</button>
     </div>
+  </div>
 
-    <!-- Floating Music Toggle Button (Visible after opening invitation) -->
-    <button id="music-toggle" onclick="toggleMusic()" aria-label="Toggle Background Music"
-        class="fixed top-5 right-5 z-40 w-12 h-12 rounded-full bg-ivory-crisp/90 border border-gold-antique text-sky-deep flex items-center justify-center shadow-lg hover:scale-105 transition hidden backdrop-blur-md cursor-pointer">
-        <i id="music-icon" class="fa-solid fa-music"></i>
-    </button>
+  <!-- Main Page -->
+  <main class="container">
+    <!-- Header -->
+    <section class="header-card">
+      <div class="cross-icon">✝</div>
+      <p class="verse">“The Lord has done great things for us, and we are filled with joy.”</p>
+      <p class="verse-ref">Psalm 126:3</p>
+      <p class="intro-line">Together with our Families</p>
+      <h1 class="couple-names">
+        Naveen Johnson <span class="amp">&amp;</span> Preethi Vinitha
+      </h1>
+      <p class="intro-line" style="margin-top: 10px;">Joyfully invite you to celebrate their</p>
+      <div class="event-badge">Engagement</div>
+    </section>
 
-    <!-- ============================================
-         1. ENTRY SCREEN (Serene Glowing Overlay)
-    ============================================= -->
-    <div id="entry-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center text-center px-6 bg-[radial-gradient(circle_at_center,_#fcfaf2_0%,_#f5eedc_55%,_#d6eaf8_100%)]">
-        <div class="relative z-10 max-w-md w-full p-8 sm:p-10 rounded-3xl serene-card border-gold-antique shadow-2xl">
-            <!-- Antique Gold Cross Icon -->
-            <div class="mb-5 flex justify-center">
-                <svg class="w-12 h-12 text-gold-antique drop-shadow-[0_0_12px_rgba(212,175,55,0.5)]" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M11 2h2v7h7v2h-7v11h-2V11H4V9h7V2z"/>
-                </svg>
+    <!-- Video Section -->
+    <section class="video-section">
+      <h2 class="section-title">Video Invitation</h2>
+      <div class="video-frame">
+        <video id="invitation-video" controls playsinline preload="metadata">
+          <source src="engagement-video.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </section>
+
+    <!-- Family Portraits -->
+    <section>
+      <h2 class="section-title">With Love, Our Families</h2>
+      <div class="family-grid">
+        <!-- Father & Mother -->
+        <div class="family-card">
+          <div class="photo-box">
+            <img src="56711.png" alt="Father and Mother" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="photo-fallback" style="display:none;">
+              <strong>56711.png</strong>
+              Place this image file in the same folder as <code>index.html</code>
             </div>
-
-            <p class="font-serif text-xs tracking-[0.28em] uppercase text-sky-soft font-semibold mb-3">You Are Cordially Invited</p>
-            <h1 class="font-script text-5xl sm:text-6xl gold-blue-gradient-text mb-3 leading-tight">Naveen &amp; Preethi</h1>
-            <p class="text-ink/80 text-sm mb-8 font-normal">Together with our families, we joyfully invite you to celebrate our Engagement.</p>
-
-            <!-- Open Invitation Button -->
-            <button onclick="openInvitation()" class="btn-pulse w-full py-4 px-8 rounded-full bg-gradient-to-r from-sky-deep via-sky-soft to-sky-deep text-ivory-crisp font-serif text-sm tracking-[0.2em] uppercase font-semibold border border-gold-antique flex items-center justify-center gap-3 cursor-pointer hover:brightness-105 transition">
-                <i class="fa-solid fa-envelope-open-text text-gold-light"></i>
-                Open Invitation
-            </button>
-
-            <p class="text-xs text-ink/60 mt-5 flex items-center justify-center gap-1.5">
-                <i class="fa-solid fa-bell text-marigold-warm"></i> Gentle chimes will play when opened
-            </p>
+          </div>
+          <div class="family-label">Father &amp; Mother</div>
+          <div class="family-sub">Parents</div>
         </div>
-    </div>
 
-    <!-- ============================================
-         MAIN INVITATION CONTENT
-    ============================================= -->
-    <main id="main-content" class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-
-        <!-- 2. HERO / TITLE SECTION -->
-        <section class="min-h-screen flex flex-col items-center justify-center text-center py-16">
-            <!-- Antique Gold Cross -->
-            <div class="mb-6 reveal">
-                <svg class="w-12 h-12 mx-auto text-gold-antique drop-shadow-[0_2px_10px_rgba(212,175,55,0.45)]" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M11 2h2v7h7v2h-7v11h-2V11H4V9h7V2z"/>
-                </svg>
+        <!-- Daughter & Husband -->
+        <div class="family-card">
+          <div class="photo-box">
+            <img src="55829.jpg" alt="Daughter and Husband" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="photo-fallback" style="display:none;">
+              <strong>55829.jpg</strong>
+              Place this image file in the same folder as <code>index.html</code>
             </div>
+          </div>
+          <div class="family-label">Daughter &amp; Husband</div>
+          <div class="family-sub">Family</div>
+        </div>
 
-            <!-- Psalm Verse -->
-            <div class="max-w-xl mx-auto mb-8 reveal">
-                <p class="font-serif italic text-base sm:text-lg text-sky-deep leading-relaxed font-medium">
-                    “The Lord has done great things for us, and we are filled with joy.”
-                </p>
-                <p class="text-xs tracking-[0.22em] uppercase text-gold-muted mt-2 font-semibold">— Psalm 126:3 —</p>
+        <!-- Bride & Groom -->
+        <div class="family-card">
+          <div class="photo-box">
+            <img src="52190.jpg" alt="Naveen Johnson and Preethi Vinitha" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="photo-fallback" style="display:none;">
+              <strong>52190.jpg</strong>
+              Place this image file in the same folder as <code>index.html</code>
             </div>
+          </div>
+          <div class="family-label">Naveen &amp; Preethi</div>
+          <div class="family-sub">Bride &amp; Groom</div>
+        </div>
+      </div>
+    </section>
 
-            <!-- Subtitle -->
-            <p class="font-serif text-xs sm:text-sm tracking-[0.3em] uppercase text-ink/75 mb-4 reveal">
-                Together with their Families
-            </p>
+    <!-- Countdown -->
+    <section>
+      <h2 class="section-title">Counting Down to the Day</h2>
+      <div class="countdown-box" id="countdown">
+        <div class="time-unit"><div class="time-val" id="days">00</div><div class="time-lbl">Days</div></div>
+        <div class="time-unit"><div class="time-val" id="hours">00</div><div class="time-lbl">Hours</div></div>
+        <div class="time-unit"><div class="time-val" id="minutes">00</div><div class="time-lbl">Mins</div></div>
+        <div class="time-unit"><div class="time-val" id="seconds">00</div><div class="time-lbl">Secs</div></div>
+      </div>
+    </section>
 
-            <!-- Couple Names -->
-            <div class="reveal my-2">
-                <h1 class="font-script text-6xl sm:text-7xl md:text-8xl gold-blue-gradient-text leading-tight drop-shadow-sm">
-                    Naveen Johnson
-                </h1>
-                <div class="ornate-divider my-2">
-                    <span class="font-script text-3xl text-marigold-warm">&amp;</span>
-                </div>
-                <h1 class="font-script text-6xl sm:text-7xl md:text-8xl gold-blue-gradient-text leading-tight drop-shadow-sm">
-                    Preethi Vinitha
-                </h1>
-            </div>
+    <!-- Venue & Actions -->
+    <section>
+      <h2 class="section-title">When &amp; Where</h2>
+      <div class="venue-card">
+        <div class="venue-date">Saturday, 06 February 2027</div>
+        <div class="venue-place">Thiruvizha Hall, Ambattur OT</div>
+        <div class="btn-row">
+          <a class="action-btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Thiruvizha+Hall+Ambattur+OT" target="_blank" rel="noopener">
+            📍 Open in Google Maps
+          </a>
+          <button class="action-btn btn-gold" id="calendar-btn">
+            📅 Save to Calendar
+          </button>
+          <a class="action-btn btn-outline" href="https://wa.me/?text=We%20are%20delighted%20to%20join%20the%20Engagement%20of%20Naveen%20Johnson%20%26%20Preethi%20Vinitha%20on%2006%20February%202027%20at%20Thiruvizha%20Hall%2C%20Ambattur%20OT!" target="_blank" rel="noopener">
+            💬 RSVP on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
 
-            <!-- Engagement Badge -->
-            <div class="mt-8 reveal">
-                <div class="inline-block px-8 py-3 rounded-full border-2 border-gold-antique bg-ivory-crisp/90 backdrop-blur-sm shadow-md">
-                    <span class="font-serif text-sm sm:text-base tracking-[0.25em] uppercase text-sky-deep font-bold">
-                        Engagement Invitation
-                    </span>
-                </div>
-            </div>
+    <footer>
+      Your presence will make our special moment even more beautiful.
+    </footer>
+  </main>
 
-            <!-- Date Highlight -->
-            <p class="mt-6 font-serif text-sm sm:text-base tracking-[0.14em] text-ink/90 font-medium reveal">
-                Saturday, 06 February 2027 &bull; Thiruvizha Hall, Ambattur OT
-            </p>
+  <script>
+    // Floating Gold & Marigold Particles
+    const particlesEl = document.getElementById('particles');
+    const colors = ['#c9a24b', '#e89b2d', '#4a90b8', '#e7cf8a'];
+    for (let i = 0; i < 24; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 8 + 4;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.background = colors[i % colors.length];
+      p.style.animationDuration = (Math.random() * 10 + 12) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      particlesEl.appendChild(p);
+    }
 
-            <!-- Scroll Down Indicator -->
-            <a href="#video-section" class="mt-12 text-sky-soft hover:text-gold-antique transition animate-bounce" aria-label="Scroll to Video Invitation">
-                <i class="fa-solid fa-chevron-down text-xl"></i>
-            </a>
-        </section>
+    // Soft Chime Background Music (Web Audio API - no external files needed)
+    let audioCtx = null;
+    let musicInterval = null;
+    let isPlaying = false;
+    const toggleBtn = document.getElementById('audio-toggle');
+    const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46];
+    let noteIdx = 0;
 
-        <!-- 3. VIDEO INVITATION SECTION -->
-        <section id="video-section" class="py-16 reveal">
-            <div class="text-center mb-10">
-                <p class="font-serif text-xs tracking-[0.25em] uppercase text-sky-soft font-semibold mb-2">Watch &amp; Listen</p>
-                <h2 class="font-serif text-3xl sm:text-4xl gold-heading-text font-semibold">Video Invitation</h2>
-                <div class="ornate-divider mt-3"><i class="fa-solid fa-heart text-xs text-marigold-soft"></i></div>
-            </div>
+    function playChime() {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(notes[noteIdx % notes.length], audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.9);
+      noteIdx++;
+    }
 
-            <div class="max-w-3xl mx-auto p-3 sm:p-4 rounded-3xl serene-card gold-border-glow shadow-xl">
-                <div class="relative rounded-2xl overflow-hidden bg-sky-deep aspect-video flex items-center justify-center border border-gold-antique/40">
-                    <!-- Replace "engagement-video.mp4" with your actual generated video file -->
-                    <video id="invitation-video" class="w-full h-full object-cover" controls playsinline
-                           poster="https://placehold.co/1280x720/2c5e8a/fcfaf2?text=Naveen+%26+Preethi+Video+Invitation">
-                        <source src="engagement-video.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
-                <p class="text-center text-xs sm:text-sm text-ink/75 mt-4 px-2">
-                    <i class="fa-solid fa-film text-gold-antique mr-1.5"></i>
-                    Place your generated video with Tamil voiceover as <code class="text-sky-deep bg-sky-light/80 px-2 py-0.5 rounded font-semibold">engagement-video.mp4</code> in the same folder.
-                </p>
-            </div>
-        </section>
+    function startMusic() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (!musicInterval) {
+        playChime();
+        musicInterval = setInterval(playChime, 1600);
+      }
+      isPlaying = true;
+      toggleBtn.textContent = '🔊';
+    }
 
-        <!-- 4. COUNTDOWN TIMER SECTION -->
-        <section class="py-16 reveal">
-            <div class="text-center mb-10">
-                <p class="font-serif text-xs tracking-[0.25em] uppercase text-sky-soft font-semibold mb-2">Counting Down To</p>
-                <h2 class="font-serif text-3xl sm:text-4xl gold-heading-text font-semibold">Our Special Day</h2>
-                <div class="ornate-divider mt-3"><i class="fa-regular fa-clock text-xs text-marigold-warm"></i></div>
-            </div>
+    function stopMusic() {
+      if (musicInterval) {
+        clearInterval(musicInterval);
+        musicInterval = null;
+      }
+      isPlaying = false;
+      toggleBtn.textContent = '🔇';
+    }
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-3xl mx-auto">
-                <!-- Days -->
-                <div class="serene-card rounded-2xl p-6 text-center shadow-md gold-border-glow">
-                    <div id="days" class="font-serif text-4xl sm:text-5xl font-bold text-sky-deep">00</div>
-                    <div class="text-xs tracking-[0.2em] uppercase text-gold-muted font-semibold mt-2">Days</div>
-                </div>
-                <!-- Hours -->
-                <div class="serene-card rounded-2xl p-6 text-center shadow-md gold-border-glow">
-                    <div id="hours" class="font-serif text-4xl sm:text-5xl font-bold text-sky-deep">00</div>
-                    <div class="text-xs tracking-[0.2em] uppercase text-gold-muted font-semibold mt-2">Hours</div>
-                </div>
-                <!-- Minutes -->
-                <div class="serene-card rounded-2xl p-6 text-center shadow-md gold-border-glow">
-                    <div id="minutes" class="font-serif text-4xl sm:text-5xl font-bold text-sky-deep">00</div>
-                    <div class="text-xs tracking-[0.2em] uppercase text-gold-muted font-semibold mt-2">Minutes</div>
-                </div>
-                <!-- Seconds -->
-                <div class="serene-card rounded-2xl p-6 text-center shadow-md gold-border-glow">
-                    <div id="seconds" class="font-serif text-4xl sm:text-5xl font-bold text-sky-deep">00</div>
-                    <div class="text-xs tracking-[0.2em] uppercase text-gold-muted font-semibold mt-2">Seconds</div>
-                </div>
-            </div>
-        </section>
+    toggleBtn.addEventListener('click', () => {
+      if (isPlaying) stopMusic();
+      else startMusic();
+    });
 
-        <!-- 5. OUR FAMILIES SECTION -->
-        <section id="families" class="py-16 reveal">
-            <div class="text-center mb-12">
-                <p class="font-serif text-xs tracking-[0.25em] uppercase text-sky-soft font-semibold mb-2">With Love &amp; Blessings</p>
-                <h2 class="font-serif text-3xl sm:text-4xl gold-heading-text font-semibold">Our Families</h2>
-                <div class="ornate-divider mt-3"><i class="fa-solid fa-users text-xs text-marigold-warm"></i></div>
-            </div>
+    // Entry Screen
+    document.getElementById('open-btn').addEventListener('click', () => {
+      document.getElementById('entry-screen').classList.add('hidden');
+      startMusic();
+    });
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Card 1: Parents (56711.png) -->
-                <div class="serene-card rounded-3xl p-4 text-center gold-border-glow flex flex-col">
-                    <div class="rounded-2xl overflow-hidden border-2 border-gold-antique/70 aspect-[4/5] mb-4 bg-ivory-cream shadow-inner">
-                        <img src="56711.png"
-                             onerror="this.src='https://placehold.co/600x750/e3f2fd/2c5e8a?text=Parents+(56711.png)'"
-                             alt="Parents"
-                             class="w-full h-full object-cover object-top hover:scale-105 transition duration-500">
-                    </div>
-                    <h3 class="font-serif text-lg text-sky-deep font-bold">Parents</h3>
-                    <p class="text-xs text-ink/75 mt-1">Lovingly inviting you with all their blessings</p>
-                </div>
+    // Pause chime when video plays
+    const vid = document.getElementById('invitation-video');
+    vid.addEventListener('play', () => {
+      if (isPlaying) stopMusic();
+    });
 
-                <!-- Card 2: Daughter & Husband (55829.jpg) -->
-                <div class="serene-card rounded-3xl p-4 text-center gold-border-glow flex flex-col">
-                    <div class="rounded-2xl overflow-hidden border-2 border-gold-antique/70 aspect-[4/5] mb-4 bg-ivory-cream shadow-inner">
-                        <img src="55829.jpg"
-                             onerror="this.src='https://placehold.co/600x750/e3f2fd/2c5e8a?text=Daughter+%26+Husband+(55829.jpg)'"
-                             alt="Daughter and Husband"
-                             class="w-full h-full object-cover object-top hover:scale-105 transition duration-500">
-                    </div>
-                    <h3 class="font-serif text-lg text-sky-deep font-bold">Daughter &amp; Husband</h3>
-                    <p class="text-xs text-ink/75 mt-1">Celebrating the joy of a new beginning</p>
-                </div>
+    // Countdown Timer to Saturday, 06 February 2027
+    const targetDate = new Date('2027-02-06T10:00:00+05:30').getTime();
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
 
-                <!-- Card 3: Bride & Groom (52190.jpg) -->
-                <div class="serene-card rounded-3xl p-4 text-center gold-border-glow flex flex-col">
-                    <div class="rounded-2xl overflow-hidden border-2 border-gold-antique/70 aspect-[4/5] mb-4 bg-ivory-cream shadow-inner">
-                        <img src="52190.jpg"
-                             onerror="this.src='https://placehold.co/600x750/e3f2fd/2c5e8a?text=Bride+%26+Groom+(52190.jpg)'"
-                             alt="Naveen Johnson & Preethi Vinitha"
-                             class="w-full h-full object-cover object-top hover:scale-105 transition duration-500">
-                    </div>
-                    <h3 class="font-serif text-lg text-sky-deep font-bold">Naveen &amp; Preethi</h3>
-                    <p class="text-xs text-ink/75 mt-1">The Bride &amp; Groom-to-be</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. VENUE & LOCATION SECTION -->
-        <section id="venue" class="py-16 reveal">
-            <div class="text-center mb-10">
-                <p class="font-serif text-xs tracking-[0.25em] uppercase text-sky-soft font-semibold mb-2">When &amp; Where</p>
-                <h2 class="font-serif text-3xl sm:text-4xl gold-heading-text font-semibold">Venue &amp; Details</h2>
-                <div class="ornate-divider mt-3"><i class="fa-solid fa-location-dot text-xs text-marigold-warm"></i></div>
-            </div>
-
-            <div class="max-w-2xl mx-auto serene-card rounded-3xl p-8 sm:p-10 text-center gold-border-glow shadow-xl">
-                <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-sky-light border border-gold-antique flex items-center justify-center text-sky-deep text-2xl shadow-sm">
-                    <i class="fa-solid fa-church"></i>
-                </div>
-
-                <h3 class="font-serif text-2xl sm:text-3xl text-sky-deep font-bold mb-2">
-                    Thiruvizha Hall, Ambattur OT
-                </h3>
-                <p class="text-ink/90 text-base sm:text-lg mb-1 font-medium">
-                    <i class="fa-regular fa-calendar-check text-gold-antique mr-2"></i>Saturday, 06 February 2027
-                </p>
-                <p class="text-ink/75 text-sm mb-8">
-                    <i class="fa-regular fa-clock text-gold-antique mr-2"></i>10:00 AM IST onwards
-                </p>
-
-                <!-- Action Buttons -->
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <a href="https://www.google.com/maps/search/?api=1&query=Thiruvizha+Hall+Ambattur+OT+Chennai" target="_blank" rel="noopener noreferrer"
-                       class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-sky-deep hover:bg-sky-soft border border-gold-antique text-ivory-crisp font-serif text-xs tracking-[0.18em] uppercase font-semibold flex items-center justify-center gap-2 transition shadow-md">
-                        <i class="fa-solid fa-map-location-dot text-gold-light"></i>
-                        View on Google Maps
-                    </a>
-
-                    <button onclick="downloadCalendarEvent()"
-                       class="w-full sm:w-auto px-7 py-3.5 rounded-full border-2 border-gold-antique bg-ivory-crisp hover:bg-ivory-cream text-sky-deep font-serif text-xs tracking-[0.18em] uppercase font-semibold flex items-center justify-center gap-2 transition cursor-pointer shadow-sm">
-                        <i class="fa-regular fa-calendar-plus text-gold-muted"></i>
-                        Add to Calendar
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. RSVP & CLOSING SECTION -->
-        <section id="rsvp" class="py-16 reveal text-center">
-            <div class="max-w-2xl mx-auto serene-card rounded-3xl p-8 sm:p-12 shadow-xl gold-border-glow">
-                <p class="font-serif text-xs tracking-[0.25em] uppercase text-sky-soft font-semibold mb-3">RSVP</p>
-                <h2 class="font-script text-5xl sm:text-6xl gold-blue-gradient-text mb-4">We Can't Wait to See You</h2>
-                <p class="text-ink/85 text-sm sm:text-base leading-relaxed mb-8 max-w-md mx-auto">
-                    “Your presence and blessings will make our special moment even more beautiful.”
-                </p>
-
-                <a href="https://wa.me/?text=Hello!%20I%20would%20love%20to%20confirm%20my%20attendance%20for%20Naveen%20Johnson%20%26%20Preethi%20Vinitha%27s%20Engagement%20on%20Saturday%2C%2006%20February%202027%20at%20Thiruvizha%20Hall%2C%20Ambattur%20OT.%20Congratulations!"
-                   target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-[#1d7a44] to-[#25a25a] hover:from-[#218c4d] hover:to-[#29b866] text-white font-semibold text-sm tracking-wide shadow-lg transition transform hover:-translate-y-0.5">
-                    <i class="fa-brands fa-whatsapp text-xl"></i>
-                    Confirm on WhatsApp
-                </a>
-
-                <div class="mt-10 pt-6 border-t border-gold-antique/35 text-xs text-ink/65 font-serif tracking-[0.15em] font-semibold">
-                    WITH LOVE &bull; NAVEEN JOHNSON &amp; PREETHI VINITHA
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- ============================================
-         JAVASCRIPT: Particles, Chimes, Countdown & ICS
-    ============================================= -->
-    <script>
-        /* ----------------------------------------
-           1. Gentle Background Chimes/Music (Tone.js)
-        ----------------------------------------- */
-        let isMusicPlaying = false;
-        let synth = null;
-        let musicLoop = null;
-
-        function initMusic() {
-            if (synth) return;
-            synth = new Tone.PolySynth(Tone.Synth, {
-                oscillator: { type: "triangle" },
-                envelope: { attack: 1.2, decay: 0.9, sustain: 0.35, release: 2.8 }
-            }).toDestination();
-            synth.volume.value = -18;
-
-            // Warm, serene chime progression (C Maj7 - A min7 - F Maj7 - G sus4)
-            const chords = [
-                ["C4", "E4", "G4", "B4"],
-                ["A3", "C4", "E4", "G4"],
-                ["F3", "A3", "C4", "E4"],
-                ["G3", "C4", "D4", "G4"]
-            ];
-            let chordIndex = 0;
-
-            musicLoop = new Tone.Loop(time => {
-                synth.triggerAttackRelease(chords[chordIndex], "3.5s", time);
-                chordIndex = (chordIndex + 1) % chords.length;
-            }, "4s");
-        }
-
-        async function toggleMusic() {
-            try {
-                await Tone.start();
-                initMusic();
-                const icon = document.getElementById('music-icon');
-
-                if (isMusicPlaying) {
-                    Tone.Transport.pause();
-                    isMusicPlaying = false;
-                    icon.className = "fa-solid fa-volume-xmark";
-                    showToast("Chimes paused");
-                } else {
-                    if (musicLoop.state !== "started") musicLoop.start(0);
-                    Tone.Transport.start();
-                    isMusicPlaying = true;
-                    icon.className = "fa-solid fa-music";
-                    showToast("Playing gentle background chimes");
-                }
-            } catch (err) {
-                console.error("Audio error:", err);
-            }
-        }
-
-        /* ----------------------------------------
-           2. Open Invitation Entry Action
-        ----------------------------------------- */
-        function openInvitation() {
-            const overlay = document.getElementById('entry-screen');
-            const musicBtn = document.getElementById('music-toggle');
-            overlay.classList.add('hidden-overlay');
-            musicBtn.classList.remove('hidden');
-
-            // Start gentle chimes on user gesture
-            toggleMusic();
-            // Trigger scroll reveal check immediately
-            revealOnScroll();
-        }
-
-        /* ----------------------------------------
-           3. Live Countdown Timer (06 Feb 2027, 10:00 AM IST)
-        ----------------------------------------- */
-        const targetDate = new Date("2027-02-06T10:00:00+05:30").getTime();
-
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const distance = targetDate - now;
-
-            if (distance < 0) {
-                document.getElementById("days").innerText = "00";
-                document.getElementById("hours").innerText = "00";
-                document.getElementById("minutes").innerText = "00";
-                document.getElementById("seconds").innerText = "00";
-                return;
-            }
-
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            document.getElementById("days").innerText = String(days).padStart(2, '0');
-            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
-            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
-            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
-        }
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
-
-        /* ----------------------------------------
-           4. Add to Calendar (.ics download)
-        ----------------------------------------- */
-        function downloadCalendarEvent() {
-            const icsContent = [
-                "BEGIN:VCALENDAR",
-                "VERSION:2.0",
-                "PRODID:-//Naveen and Preethi//Engagement//EN",
-                "BEGIN:VEVENT",
-                "DTSTART:20270206T043000Z", // 10:00 AM IST in UTC
-                "DTEND:20270206T083000Z",   // 2:00 PM IST in UTC
-                "SUMMARY:Engagement of Naveen Johnson & Preethi Vinitha",
-                "DESCRIPTION:Together with our families, we joyfully invite you to celebrate our Engagement. Psalm 126:3",
-                "LOCATION:Thiruvizha Hall, Ambattur OT",
-                "END:VEVENT",
-                "END:VCALENDAR"
-            ].join("\r\n");
-
-            const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = "Naveen-Preethi-Engagement.ics";
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast("Calendar invite downloaded!");
-        }
-
-        /* ----------------------------------------
-           5. Toast Notification Helper
-        ----------------------------------------- */
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-text').innerText = msg;
-            toast.classList.remove('opacity-0');
-            toast.classList.add('opacity-100');
-            setTimeout(() => {
-                toast.classList.remove('opacity-100');
-                toast.classList.add('opacity-0');
-            }, 3000);
-        }
-
-        /* ----------------------------------------
-           6. Smooth Fade-In Scroll Observer
-        ----------------------------------------- */
-        function revealOnScroll() {
-            const reveals = document.querySelectorAll('.reveal');
-            const windowHeight = window.innerHeight;
-            reveals.forEach(el => {
-                const top = el.getBoundingClientRect().top;
-                if (top < windowHeight - 80) {
-                    el.classList.add('active');
-                }
-            });
-        }
-        window.addEventListener('scroll', revealOnScroll);
-
-        /* ----------------------------------------
-           7. Floating Gold & Marigold Particles Canvas
-        ----------------------------------------- */
-        const canvas = document.getElementById('particles-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        const palette = [
-            'rgba(212, 175, 55, ',  // Antique Gold
-            'rgba(255, 183, 77, ',  // Soft Marigold
-            'rgba(100, 181, 246, '  // Powder Sky Blue
-        ];
-
-        class Particle {
-            constructor() {
-                this.reset();
-            }
-            reset() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 3.2 + 1.2;
-                this.speedY = Math.random() * -0.45 - 0.12;
-                this.speedX = (Math.random() - 0.5) * 0.3;
-                this.alpha = Math.random() * 0.45 + 0.2;
-                this.colorPrefix = palette[Math.floor(Math.random() * palette.length)];
-                this.isPetal = Math.random() > 0.65;
-                this.angle = Math.random() * Math.PI * 2;
-                this.spin = (Math.random() - 0.5) * 0.02;
-            }
-            update() {
-                this.y += this.speedY;
-                this.x += this.speedX;
-                this.angle += this.spin;
-                if (this.y < -12) {
-                    this.y = canvas.height + 12;
-                    this.x = Math.random() * canvas.width;
-                }
-            }
-            draw() {
-                ctx.save();
-                ctx.translate(this.x, this.y);
-                ctx.rotate(this.angle);
-                ctx.fillStyle = `${this.colorPrefix}${this.alpha})`;
-
-                if (this.isPetal) {
-                    // Subtle floating petal shape
-                    ctx.beginPath();
-                    ctx.ellipse(0, 0, this.size * 1.4, this.size * 0.7, 0, 0, Math.PI * 2);
-                    ctx.fill();
-                } else {
-                    // Soft glowing gold/blue orb
-                    ctx.beginPath();
-                    ctx.arc(0, 0, this.size * 0.75, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-                ctx.restore();
-            }
-        }
-
-        for (let i = 0; i < 55; i++) {
-            particles.push(new Particle());
-        }
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => {
-                p.update();
-                p.draw();
-            });
-            requestAnimationFrame(animateParticles);
-        }
-
-        window.onload = function() {
-            animateParticles();
-        };
-    </script>
+    // Download .ics Calendar Event
+    document.getElementById('calendar-btn').addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Naveen & Preethi//Engagement Invitation//EN',
+        'BEGIN:VEVENT',
+        'DTSTART:20270206T043000Z',
+        'DTEND:20270206T083000Z',
+        'SUMMARY:Engagement of Naveen Johnson & Preethi Vinitha',
+        'LOCATION:Thiruvizha Hall, Ambattur OT',
+        'DESCRIPTION:Join us to celebrate the engagement of Naveen Johnson & Preethi Vinitha.',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Naveen-Preethi-Engagement.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
 </body>
 </html>
