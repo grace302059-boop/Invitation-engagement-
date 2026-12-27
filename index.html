@@ -34,16 +34,10 @@
     }
 
     .floral-garland-top {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 28px;
+      position: fixed; top: 0; left: 0; right: 0; height: 28px;
       background: linear-gradient(180deg, rgba(201, 162, 75, 0.25) 0%, transparent 100%);
-      pointer-events: none;
-      z-index: 3;
-      display: flex;
-      justify-content: space-around;
-      font-size: 1.2rem;
-      opacity: 0.75;
+      pointer-events: none; z-index: 3;
+      display: flex; justify-content: space-around; font-size: 1.2rem; opacity: 0.75;
     }
     .garland-drop { animation: sway 4s ease-in-out infinite alternate; transform-origin: top center; }
     .garland-drop:nth-child(even) { animation-delay: 1.5s; }
@@ -62,7 +56,7 @@
       position: fixed; inset: 0; z-index: 100;
       background: linear-gradient(145deg, #cde3f0 0%, #fffdf8 50%, #f7ebd2 100%);
       display: flex; align-items: center; justify-content: center; text-align: center;
-      padding: 24px; transition: opacity 0.7s ease, visibility 0.7s ease;
+      padding: 24px; transition: opacity 0.6s ease, visibility 0.6s ease;
     }
     #entry-screen.hidden { opacity: 0; visibility: hidden; }
     .entry-card {
@@ -73,35 +67,35 @@
     }
     .entry-emblem { font-size: 2rem; color: var(--gold); margin-bottom: 10px; letter-spacing: 6px; }
     .entry-title { font-family: 'Great Vibes', cursive; font-size: 2.8rem; color: var(--deep-blue); line-height: 1.2; }
-    .entry-sub { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--text-muted); margin-bottom: 24px; letter-spacing: 2px; text-transform: uppercase; }
+    .entry-sub { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--text-muted); margin: 6px 0 24px; letter-spacing: 2px; text-transform: uppercase; }
     .open-btn {
       background: linear-gradient(135deg, var(--sky-blue), var(--deep-blue));
       color: #fff; border: 1.5px solid var(--gold-light); padding: 14px 36px;
       border-radius: 50px; font-size: 0.95rem; font-weight: 500; cursor: pointer;
     }
 
-    .container { max-width: 960px; margin: 0 auto; padding: 44px 20px 100px; position: relative; z-index: 2; text-align: center; }
+    .container { max-width: 960px; margin: 0 auto; padding: 44px 18px 100px; position: relative; z-index: 2; text-align: center; }
 
     .audio-toggle {
       position: fixed; bottom: 22px; right: 18px; z-index: 60;
       background: var(--ivory); border: 2px solid var(--gold); color: var(--deep-blue);
-      width: 50px; height: 50px; border-radius: 50%;
+      width: 52px; height: 52px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      cursor: pointer; box-shadow: 0 6px 18px rgba(31, 77, 104, 0.25); font-size: 1.3rem;
+      cursor: pointer; box-shadow: 0 6px 18px rgba(31, 77, 104, 0.25); font-size: 1.35rem;
     }
 
     .header-card {
-      background: rgba(255, 253, 248, 0.95); border: 2px solid var(--gold);
-      border-radius: 26px; padding: 38px 22px; margin-bottom: 32px;
+      background: rgba(255, 253, 248, 0.96); border: 2px solid var(--gold);
+      border-radius: 26px; padding: 38px 20px; margin-bottom: 30px;
       box-shadow: 0 14px 38px rgba(31, 77, 104, 0.1);
     }
     .cross-icon { font-size: 2rem; color: var(--gold); margin-bottom: 6px; }
     .dove-rings { font-size: 1.45rem; margin: 6px 0 12px; color: var(--marigold); letter-spacing: 6px; }
     .verse { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.18rem; color: var(--deep-blue); max-width: 560px; margin: 0 auto 6px; }
-    .verse-ref { font-size: 0.85rem; color: var(--gold); font-weight: 600; letter-spacing: 1px; margin-bottom: 18px; }
-    .intro-line { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 10px; }
-    .couple-names { font-family: 'Great Vibes', cursive; font-size: clamp(2.6rem, 7.5vw, 4.1rem); color: var(--deep-blue); line-height: 1.25; }
-    .amp { color: var(--marigold); font-size: clamp(2rem, 5vw, 3.1rem); margin: 0 6px; }
+    .verse-ref { font-size: 0.85rem; color: var(--gold); font-weight: 600; margin-bottom: 16px; }
+    .intro-line { font-size: 0.84rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 8px; }
+    .couple-names { font-family: 'Great Vibes', cursive; font-size: clamp(2.5rem, 7.5vw, 4.1rem); color: var(--deep-blue); line-height: 1.25; }
+    .amp { color: var(--marigold); margin: 0 6px; }
 
     .event-badge-btn {
       display: inline-block; margin-top: 14px; padding: 12px 32px; border-radius: 50px;
@@ -115,32 +109,31 @@
     .section-title::after { content: ''; display: block; width: 65%; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 6px auto 0; }
 
     .video-section { display: flex; flex-direction: column; align-items: center; margin-bottom: 24px; scroll-margin-top: 32px; }
-    .video-frame { width: 260px; max-width: 85vw; background: var(--ivory); border: 2.5px solid var(--gold); border-radius: 18px; padding: 8px; }
-    #invitation-video { width: 100%; height: auto; max-height: 360px; border-radius: 12px; background: #1a2833; object-fit: contain; object-position: top center; display: block; }
+    .video-frame { width: 270px; max-width: 88vw; background: var(--ivory); border: 2.5px solid var(--gold); border-radius: 18px; padding: 8px; }
+    #invitation-video { width: 100%; max-height: 360px; border-radius: 12px; background: #1a2833; object-fit: contain; object-position: top center; display: block; }
 
-    .family-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; margin-top: 10px; }
+    .family-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
     .family-card { background: var(--ivory); border: 2px solid var(--gold); border-radius: 18px; padding: 12px 12px 18px; }
     .photo-box {
       width: 100%; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden;
-      background: linear-gradient(135deg, var(--powder-blue), var(--warm-cream));
-      border: 1px solid var(--gold-light); display: flex; align-items: center; justify-content: center;
+      background: var(--powder-blue); border: 1px solid var(--gold-light);
+      display: flex; align-items: center; justify-content: center;
     }
     .photo-box img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
-    .photo-fallback { padding: 16px; text-align: center; color: var(--deep-blue); font-size: 0.85rem; line-height: 1.5; }
-    .photo-fallback a { display: inline-block; margin-top: 8px; color: var(--deep-blue); font-weight: 600; }
+    .photo-fallback { padding: 16px; text-align: center; color: var(--deep-blue); font-size: 0.85rem; }
     .family-label { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: var(--deep-blue); margin-top: 12px; }
-    .family-sub { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+    .family-sub { font-size: 0.82rem; color: var(--text-muted); }
 
-    .countdown-box { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
-    .time-unit { background: var(--ivory); border: 1.5px solid var(--gold); border-radius: 14px; min-width: 78px; padding: 14px 10px; }
-    .time-val { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--deep-blue); line-height: 1; }
-    .time-lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--marigold); font-weight: 600; margin-top: 4px; }
+    .countdown-box { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .time-unit { background: var(--ivory); border: 1.5px solid var(--gold); border-radius: 14px; min-width: 76px; padding: 14px 10px; }
+    .time-val { font-family: 'Cormorant Garamond', serif; font-size: 1.95rem; font-weight: 700; color: var(--deep-blue); line-height: 1; }
+    .time-lbl { font-size: 0.7rem; text-transform: uppercase; color: var(--marigold); font-weight: 600; margin-top: 4px; }
 
-    .venue-card { background: rgba(255, 253, 248, 0.95); border: 2px solid var(--gold); border-radius: 22px; padding: 32px 22px; margin-top: 10px; }
-    .venue-date { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; color: var(--deep-blue); margin-bottom: 6px; }
-    .venue-place { font-size: 1.05rem; color: var(--text-dark); margin-bottom: 22px; }
-    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-    .action-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 50px; font-size: 0.88rem; font-weight: 500; text-decoration: none; cursor: pointer; }
+    .venue-card { background: var(--ivory); border: 2px solid var(--gold); border-radius: 22px; padding: 30px 20px; }
+    .venue-date { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; font-weight: 700; color: var(--deep-blue); }
+    .venue-place { font-size: 1.05rem; margin: 6px 0 20px; }
+    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .action-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 50px; font-size: 0.88rem; text-decoration: none; cursor: pointer; }
     .btn-primary { background: var(--deep-blue); color: #fff; border: 1px solid var(--gold-light); }
     .btn-gold { background: linear-gradient(135deg, var(--gold), var(--marigold)); color: #fff; border: none; }
     .btn-outline { background: var(--ivory); color: var(--deep-blue); border: 1.5px solid var(--sky-blue); }
@@ -193,12 +186,9 @@
       <div class="family-grid">
         <div class="family-card">
           <div class="photo-box">
-            <img id="img-parents" alt="Father and Mother" loading="eager" />
-            <div class="photo-fallback" id="fb-parents" style="display:none;">
-              <strong>56711.png</strong>
-              Not found on GitHub Pages.<br/>
-              <a href="https://github.com/grace302059-boop/Invitation-engagement-/blob/main/56711.png" target="_blank" rel="noopener">Check file in repo</a>
-            </div>
+            <img id="img-parents" alt="Father and Mother" loading="eager" decoding="async"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="photo-fallback" style="display:none;"><strong>56711.png</strong><br/>Check root folder</div>
           </div>
           <div class="family-label">Father &amp; Mother</div>
           <div class="family-sub">Parents</div>
@@ -206,12 +196,9 @@
 
         <div class="family-card">
           <div class="photo-box">
-            <img id="img-siblings" alt="Brother and Sister" loading="eager" />
-            <div class="photo-fallback" id="fb-siblings" style="display:none;">
-              <strong>55829.jpg</strong>
-              Not found on GitHub Pages.<br/>
-              <a href="https://github.com/grace302059-boop/Invitation-engagement-/blob/main/55829.jpg" target="_blank" rel="noopener">Check file in repo</a>
-            </div>
+            <img id="img-siblings" alt="Brother and Sister" loading="eager" decoding="async"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="photo-fallback" style="display:none;"><strong>55829.jpg</strong><br/>Check root folder</div>
           </div>
           <div class="family-label">Brother &amp; Sister</div>
           <div class="family-sub">Family</div>
@@ -219,12 +206,9 @@
 
         <div class="family-card">
           <div class="photo-box">
-            <img id="img-couple" alt="Naveen Johnson and Preethi Vinitha" loading="eager" />
-            <div class="photo-fallback" id="fb-couple" style="display:none;">
-              <strong>52190.jpg</strong>
-              Not found on GitHub Pages.<br/>
-              <a href="https://github.com/grace302059-boop/Invitation-engagement-/blob/main/52190.jpg" target="_blank" rel="noopener">Check file in repo</a>
-            </div>
+            <img id="img-couple" alt="Naveen Johnson and Preethi Vinitha" loading="eager" decoding="async"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="photo-fallback" style="display:none;"><strong>52190.jpg</strong><br/>Check root folder</div>
           </div>
           <div class="family-label">Naveen &amp; Preethi</div>
           <div class="family-sub">Bride &amp; Groom</div>
@@ -234,7 +218,7 @@
 
     <section id="countdown-section">
       <h2 class="section-title">Counting Down to the Day</h2>
-      <div class="countdown-box" id="countdown">
+      <div class="countdown-box">
         <div class="time-unit"><div class="time-val" id="days">00</div><div class="time-lbl">Days</div></div>
         <div class="time-unit"><div class="time-val" id="hours">00</div><div class="time-lbl">Hours</div></div>
         <div class="time-unit"><div class="time-val" id="minutes">00</div><div class="time-lbl">Mins</div></div>
@@ -274,128 +258,69 @@
       particlesEl.appendChild(p);
     }
 
-    // Robust asset resolver (handles GitHub Pages subpaths & raw fallback)
-    const repoBase = 'https://cdn.jsdelivr.net/gh/grace302059-boop/Invitation-engagement-@main/';
-    const vTag = 'v=' + Date.now().toString().slice(-6);
-
-    function loadImgWithFallback(imgEl, fbEl, fileName) {
-      const candidates = [
-        './' + fileName + '?' + vTag,
-        repoBase + fileName
-      ];
-      let idx = 0;
-      function tryNext() {
-        if (idx >= candidates.length) {
-          imgEl.style.display = 'none';
-          fbEl.style.display = 'block';
-          return;
-        }
-        imgEl.src = candidates[idx++];
-      }
-      imgEl.onerror = tryNext;
-      tryNext();
-    }
-
-    loadImgWithFallback(document.getElementById('img-parents'), document.getElementById('fb-parents'), '56711.png');
-    loadImgWithFallback(document.getElementById('img-siblings'), document.getElementById('fb-siblings'), '55829.jpg');
-    loadImgWithFallback(document.getElementById('img-couple'), document.getElementById('fb-couple'), '52190.jpg');
-
-    // Audio & Video sync
+    // Direct relative paths with cache-busting
+    const v = 'v=10';
     const bgMusic = document.getElementById('bg-music');
     const vid = document.getElementById('invitation-video');
     const toggleBtn = document.getElementById('audio-toggle');
-    let musicEnabled = false;
-    let musicPausedByVideo = false;
 
-    // Try local Engagement.mp3 first, fallback to jsdelivr
-    bgMusic.src = './engagement.mp3?' + vTag;
-    bgMusic.addEventListener('error', () => {
-      if (!bgMusic.dataset.fb) {
-        bgMusic.dataset.fb = '1';
-        bgMusic.src = repoBase + 'Engagement.mp3';
-        bgMusic.load();
-      }
-    }, { once: true });
+    bgMusic.src = `./engagement.mp3?${v}`;
+    vid.src = `./engagement-video.mp4?${v}`;
 
-    vid.src = './engagement-video.mp4?' + vTag;
-    vid.addEventListener('error', () => {
-      if (!vid.dataset.fb) {
-        vid.dataset.fb = '1';
-        vid.src = repoBase + 'engagement-video.mp4';
-        vid.load();
-      }
-    }, { once: true });
+    document.getElementById('img-parents').src = `./56711.png?${v}`;
+    document.getElementById('img-siblings').src = `./55829.jpg?${v}`;
+    document.getElementById('img-couple').src = `./52190.jpg?${v}`;
 
-    function playMusic() {
-      musicEnabled = true;
-      bgMusic.play().then(() => {
-        toggleBtn.textContent = '🔊';
-      }).catch(() => {
-        toggleBtn.textContent = '🔇';
-      });
+    let musicWanted = true;
+    let pausedForVideo = false;
+
+    function playBg() {
+      bgMusic.play().then(() => { toggleBtn.textContent = '🔊'; }).catch(() => { toggleBtn.textContent = '🔇'; });
     }
-
-    function pauseMusic() {
+    function pauseBg() {
       bgMusic.pause();
       toggleBtn.textContent = '🔇';
     }
 
-    toggleBtn.addEventListener('click', () => {
-      if (!bgMusic.paused) {
-        musicEnabled = false;
-        pauseMusic();
-      } else {
-        playMusic();
-      }
-    });
-
-    // First click opens & immediately starts music
     document.getElementById('open-btn').addEventListener('click', () => {
       document.getElementById('entry-screen').classList.add('hidden');
-      playMusic();
+      musicWanted = true;
+      playBg();
     });
 
-    // Engagement Ceremony click -> scroll to video & auto-play
+    toggleBtn.addEventListener('click', () => {
+      if (!bgMusic.paused) { musicWanted = false; pauseBg(); }
+      else { musicWanted = true; playBg(); }
+    });
+
     document.getElementById('engagement-btn').addEventListener('click', () => {
       document.getElementById('video-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      if (!bgMusic.paused) {
-        musicPausedByVideo = true;
-        pauseMusic();
-      }
+      if (!bgMusic.paused) { pausedForVideo = true; pauseBg(); }
       vid.muted = false;
       vid.play().catch(() => {});
     });
 
-    // When video starts / has audio -> pause background music
     vid.addEventListener('play', () => {
-      if (!bgMusic.paused) {
-        musicPausedByVideo = true;
-        pauseMusic();
-      }
+      if (!bgMusic.paused) { pausedForVideo = true; pauseBg(); }
     });
 
-    // When video finishes -> auto-play music & scroll to next section
     vid.addEventListener('ended', () => {
-      if (musicEnabled || musicPausedByVideo) {
-        musicPausedByVideo = false;
-        playMusic();
+      if (musicWanted || pausedForVideo) {
+        pausedForVideo = false;
+        playBg();
       }
       document.getElementById('families-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    // Countdown
     const targetDate = new Date('2027-02-06T10:00:00+05:30').getTime();
-    function updateCountdown() {
+    setInterval(() => {
       const diff = Math.max(0, targetDate - Date.now());
       document.getElementById('days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
       document.getElementById('hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
       document.getElementById('minutes').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
       document.getElementById('seconds').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+    }, 1000);
 
-    // Calendar .ics
     document.getElementById('calendar-btn').addEventListener('click', () => {
       const ics = [
         'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Naveen & Preethi//Engagement//EN',
