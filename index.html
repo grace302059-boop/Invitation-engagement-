@@ -61,14 +61,49 @@
     .amp{color:var(--marigold);margin:0 7px}
     .hero-note{margin-top:12px}
 
-    /* Scratch Card with Engagement Ceremony Button */
-    .scratch-wrap{width:min(350px,92%);margin:18px auto 0;text-align:center}
-    .scratch-box{position:relative;height:86px;border-radius:22px;border:1.5px solid var(--gold);background:linear-gradient(135deg,#fff8e7,#f3e2b8);overflow:hidden;display:grid;place-items:center;box-shadow:0 10px 26px rgba(31,77,104,.14)}
-    .event-pill{padding:13px 28px;border-radius:50px;background:linear-gradient(135deg,#f6e2b3,#c9a24b);border:1.5px solid #9d7624;color:#1f3848;font:700 1.15rem "Cormorant Garamond",serif;letter-spacing:1.8px;text-transform:uppercase;box-shadow:0 8px 20px rgba(157,118,36,.26);z-index:1}
-    #scratch-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:none;transition:opacity .45s ease}
+    /* Heart-Shaped Scratch Card with Engagement Ceremony Button */
+    .scratch-wrap{width:min(270px,82vw);margin:18px auto 0;text-align:center}
+    .heart-scratch-box{
+      position:relative;
+      width:100%;
+      aspect-ratio:1 / 0.94;
+      display:grid;
+      place-items:center;
+      filter:drop-shadow(0 12px 24px rgba(31,77,104,.2));
+    }
+    .heart-clip{
+      position:relative;
+      width:100%;
+      height:100%;
+      clip-path:path("M 135 245 C 135 245 18 168 18 86 C 18 42 52 14 90 14 C 114 14 128 28 135 45 C 142 28 156 14 180 14 C 218 14 252 42 252 86 C 252 168 135 245 135 245 Z");
+      background:linear-gradient(155deg,#fff9ea,#f1dca6);
+      display:grid;
+      place-items:center;
+    }
+    .event-pill{
+      padding:12px 20px;
+      border-radius:50px;
+      background:linear-gradient(135deg,#f6e2b3,#c9a24b);
+      border:1.5px solid #9d7624;
+      color:#1f3848;
+      font:700 0.96rem "Cormorant Garamond",serif;
+      letter-spacing:1.3px;
+      text-transform:uppercase;
+      box-shadow:0 8px 20px rgba(157,118,36,.28);
+      z-index:1;
+      transform:translateY(-10px);
+    }
+    #scratch-canvas{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      z-index:2;
+      touch-action:none;
+      transition:opacity .45s ease;
+    }
     #scratch-canvas.revealed{opacity:0;pointer-events:none}
-    .scratch-meta{margin-top:8px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:.72rem;color:var(--muted)}
-    .scratch-reset{border:1px solid var(--gold);background:#fffdf8;color:var(--blue);border-radius:999px;padding:3px 10px;font-size:.7rem;font-weight:600}
+    .scratch-status{margin-top:8px;font-size:.73rem;color:var(--muted)}
 
     /* Separate Page Views */
     .page-view{display:none;animation:pageIn .45s ease both}
@@ -139,14 +174,13 @@
         <p class="eyebrow hero-note">Joyfully invite you to celebrate their</p>
 
         <div class="scratch-wrap">
-          <div class="scratch-box" id="scratch-box">
-            <button class="event-pill" id="engagement-btn" type="button">Engagement Ceremony</button>
-            <canvas id="scratch-canvas" aria-label="Scratch to reveal Engagement Ceremony button"></canvas>
+          <div class="heart-scratch-box">
+            <div class="heart-clip">
+              <button class="event-pill" id="engagement-btn" type="button">Engagement<br>Ceremony</button>
+              <canvas id="scratch-canvas" aria-label="Scratch the heart to reveal Engagement Ceremony button"></canvas>
+            </div>
           </div>
-          <div class="scratch-meta">
-            <span id="scratch-status">Scratch the gold card to reveal the button</span>
-            <button class="scratch-reset" id="scratch-reset" type="button">Reveal Now</button>
-          </div>
+          <div class="scratch-status" id="scratch-status">Scratch the heart to reveal</div>
         </div>
       </header>
 
@@ -247,7 +281,7 @@
   </main>
 
   <script>
-    const version = 'v=20261227-scratch-cards';
+    const version = 'v=20261227-heart-scratch';
     const bgMusic = document.getElementById('bg-music');
     const video = document.getElementById('invitation-video');
     const audioButton = document.getElementById('audio-toggle');
@@ -267,10 +301,9 @@
       particles.appendChild(dot);
     }
 
-    // Scratch Card Foil Logic
+    // Heart Scratch Card Foil Logic
     const scratchCanvas = document.getElementById('scratch-canvas');
     const scratchStatus = document.getElementById('scratch-status');
-    const scratchReset = document.getElementById('scratch-reset');
     const sCtx = scratchCanvas.getContext('2d');
     let isScratching = false;
     let isRevealed = false;
@@ -284,21 +317,21 @@
       sCtx.globalCompositeOperation = 'source-over';
 
       const grad = sCtx.createLinearGradient(0, 0, rect.width, rect.height);
-      grad.addColorStop(0, '#e8cb82');
+      grad.addColorStop(0, '#f0d58e');
       grad.addColorStop(0.5, '#c9a24b');
-      grad.addColorStop(1, '#f4e2b4');
+      grad.addColorStop(1, '#e89b2d');
       sCtx.fillStyle = grad;
       sCtx.fillRect(0, 0, rect.width, rect.height);
 
-      sCtx.fillStyle = '#243a49';
+      sCtx.fillStyle = '#fffdf8';
       sCtx.font = '700 13px Montserrat, sans-serif';
       sCtx.textAlign = 'center';
       sCtx.textBaseline = 'middle';
-      sCtx.fillText('✨ SCRATCH TO REVEAL CEREMONY ✨', rect.width / 2, rect.height / 2);
+      sCtx.fillText('SCRATCH ❤️', rect.width / 2, rect.height * 0.44);
 
       isRevealed = false;
       scratchCanvas.classList.remove('revealed');
-      scratchStatus.textContent = 'Scratch the gold card to reveal the button';
+      scratchStatus.textContent = 'Scratch the heart to reveal';
     }
 
     function revealScratchCard() {
@@ -339,7 +372,6 @@
     ['pointerup', 'pointercancel'].forEach((evt) => {
       scratchCanvas.addEventListener(evt, () => { isScratching = false; });
     });
-    scratchReset.addEventListener('click', revealScratchCard);
     window.addEventListener('resize', () => { if (!isRevealed) initScratchCard(); });
     initScratchCard();
 
